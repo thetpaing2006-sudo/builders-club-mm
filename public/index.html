@@ -1,941 +1,619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Builders Club MM — Member Portal & Estimation Suite</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Builders Club MM — Private Curated Founders' Guild</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-canvas: #f7f4ee;
-      --bg-surface: #fffdf9;
-      --bg-subtle: #efeae0;
-      --bg-elevated: #23201c;
-      --text-primary: #1f1c18;
-      --text-secondary: #5c554c;
-      --text-muted: #867e73;
-      --text-inverse: #f7f4ee;
-      --accent: #8f6b3e;
-      --accent-hover: #74552f;
-      --accent-soft: rgba(143, 107, 62, 0.12);
-      --border: #e3dcd0;
-      --border-strong: #cfc4b2;
-      --success: #2f6b4f;
-      --danger: #99392e;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --shadow-sm: 0 2px 10px rgba(31, 28, 24, 0.04);
-      --shadow-md: 0 12px 32px rgba(31, 28, 24, 0.07);
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --elevated: #F3EFE8;
+      --border: #E6DFD3;
+      --text: #1C1613;
+      --muted: #6E6259;
+      --accent: #231915;
+      --accent-text: #FAF8F5;
+      --gold: #C29B61;
+      --gold-soft: rgba(194, 155, 97, 0.14);
+      --gold-text: #8C6832;
+      --badge-free-bg: #EFECE6;
+      --badge-free-text: #574D45;
+      --shadow: 0 10px 30px -10px rgba(35, 25, 21, 0.08);
+    }
+
+    body.dark {
+      --bg: #120D0B;
+      --surface: #1B1411;
+      --elevated: #241B17;
+      --border: #2E231E;
+      --text: #F5F2EB;
+      --muted: #A89F96;
+      --accent: #D4AF72;
+      --accent-text: #120D0B;
+      --gold: #D4AF72;
+      --gold-soft: rgba(212, 175, 114, 0.14);
+      --gold-text: #E2C38D;
+      --badge-free-bg: #261D19;
+      --badge-free-text: #B8AEA4;
+      --shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      line-height: 2.0;
+      font-size: 15px;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    h1, h2, h3, .font-serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -0.01em;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
     /* Topbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(247, 244, 238, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 70px;
-      flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 50;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--accent); color: var(--accent-text);
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif; font-weight: 700;
+      border: 1px solid var(--gold);
+    }
+    .view-tabs {
+      display: flex; gap: 6px; background: var(--elevated);
+      padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 14px; border-radius: 7px; font-size: 13px;
+      font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active { background: var(--accent); color: var(--accent-text); }
+    .theme-btn {
+      border: 1px solid var(--gold); background: var(--gold-soft);
+      color: var(--gold-text); padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; font-family: inherit;
     }
 
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      cursor: pointer;
+    /* Sub-Tabs inside Member Portal */
+    .subtab-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      background: var(--elevated); padding: 6px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 20px;
     }
-
-    .brand-title {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .brand-tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
+    .subtab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 16px; border-radius: 8px; font-size: 13px;
+      font-weight: 600; cursor: pointer; font-family: inherit;
       transition: all 0.2s ease;
     }
-
-    .nav-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-subtle);
+    .subtab-btn.active {
+      background: var(--accent); color: var(--accent-text);
+      box-shadow: var(--shadow);
     }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
 
-    .nav-btn.active {
-      background: var(--bg-elevated);
-      color: var(--text-inverse);
-    }
-
-    .auth-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(143, 107, 62, 0.25);
-      text-transform: capitalize;
-    }
-
-    /* Buttons & Inputs */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn:hover { background: var(--bg-subtle); }
-
-    .btn-primary {
-      background: var(--bg-elevated);
-      color: var(--text-inverse);
-      border-color: var(--bg-elevated);
-    }
-
-    .btn-primary:hover {
-      background: #36312b;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 44px 0 28px;
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .hero-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3rem);
-      line-height: 1.12;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      max-width: 60ch;
-      margin-bottom: 20px;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    /* Sections & Cards */
-    main { padding-bottom: 64px; }
-
-    .section {
-      display: none;
-      margin-top: 12px;
-    }
-
+    /* Sections & Grids */
+    .section { display: none; padding: 36px 0 72px; }
     .section.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .portal-grid { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: start; }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .portal-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .section-header h2 {
-      font-size: 2rem;
-      line-height: 1.15;
-    }
-
+    /* Cards, Pills & Buttons */
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .card-gold { border: 1.5px solid var(--gold); }
+    .pill {
+      display: inline-block; padding: 2px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; line-height: 1.7;
+    }
+    .pill-gold { background: var(--gold-soft); color: var(--gold-text); border: 1px solid var(--gold); }
+    .pill-free { background: var(--badge-free-bg); color: var(--badge-free-text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: 9px; font-size: 14px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; font-family: inherit;
+      text-decoration: none; transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-sm { padding: 6px 13px; font-size: 12px; border-radius: 7px; }
+    .btn-primary { background: var(--accent); color: var(--accent-text); border-color: var(--gold); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-gold { background: var(--gold); color: #120D0B; }
+
+    /* Forms */
+    input, select, textarea {
+      width: 100%; background: var(--elevated); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 14px; border-radius: 8px;
+      font-family: inherit; font-size: 14px; line-height: 1.8; margin-top: 6px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    label { font-size: 13px; font-weight: 600; color: var(--muted); display: block; margin-top: 14px; }
+
+    /* Role Badge & Category Filter */
+    .filter-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-chip {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .filter-chip.active {
+      background: var(--accent); color: var(--accent-text); border-color: var(--gold);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+    .meta-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border);
     }
+    .meta-row:last-child { border-bottom: none; }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    /* Feed Lock, Supplier Lock & Comments */
+    .blur-lock { filter: blur(4px); user-select: none; pointer-events: none; opacity: 0.6; }
+    .lock-banner {
+      background: var(--elevated); border: 1px dashed var(--gold); border-radius: 10px;
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 12px; flex-wrap: wrap;
     }
-
-    .stack { display: flex; flex-direction: column; gap: 16px; }
-    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .space-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
-    .meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .comment-box {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
     }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-    }
-
-    .badge-approved { background: rgba(47, 107, 79, 0.14); color: var(--success); }
-    .badge-rejected { background: rgba(153, 57, 46, 0.14); color: var(--danger); }
-    .badge-pending { background: var(--accent-soft); color: var(--accent); }
-
-    /* Calculators */
-    .calc-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .calc-tab {
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .calc-tab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .result-panel {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border-strong);
-      font-size: 0.92rem;
-    }
-
-    .result-row:last-child { border-bottom: none; }
-
-    .result-total {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* Comments drawer/box */
-    .comments-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
     .comment-item {
-      background: var(--bg-subtle);
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 8px;
-      font-size: 0.88rem;
+      background: var(--elevated); border-radius: 9px; padding: 10px 14px;
+      margin-bottom: 8px; font-size: 13px;
     }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 100;
-      background: var(--bg-elevated);
-      color: var(--text-inverse);
-      padding: 12px 18px;
-      border-radius: var(--radius-sm);
-      box-shadow: var(--shadow-md);
-      font-size: 0.88rem;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.25s ease;
-      pointer-events: none;
-      max-width: 360px;
+    /* Supplier & Calculator Styling */
+    .supplier-toolbar {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 16px;
+    }
+    .supplier-search { flex: 1; min-width: 220px; }
+    .supplier-search input { margin-top: 0; }
+    .supplier-meta {
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; margin-top: 12px;
+      font-size: 13px;
+    }
+    .calc-result-box {
+      background: var(--elevated); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 14px; margin-top: 14px;
+    }
+    .calc-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-highlight {
+      font-size: 15px; font-weight: 700; color: var(--gold-text);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Modal */
+    /* Modal & Toast */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(31, 28, 24, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 80;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(18, 13, 11, 0.72);
+      display: none; place-items: center; z-index: 100; padding: 20px;
+      backdrop-filter: blur(4px);
     }
+    .modal-backdrop.open { display: grid; }
+    .modal-card { max-width: 450px; width: 100%; }
 
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-md);
-    }
-
-    @media (max-width: 900px) {
-      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; background: var(--accent);
+      color: var(--accent-text); border: 1px solid var(--gold); padding: 12px 18px;
+      border-radius: 10px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+      display: none; z-index: 120; max-width: 380px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container topbar">
-      <div class="brand" onclick="switchTab('portal')">
-        <span class="brand-title">Builders Club MM</span>
-        <span class="brand-tag">Quiet Craft &amp; Ops</span>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="showSection('landing')">
+        <div class="brand-mark">B</div>
+        <div>
+          <div style="font-size: 15px; line-height: 1.2;">BUILDERS CLUB <span style="color: var(--gold);">MM</span></div>
+          <div style="font-size: 11px; color: var(--muted); line-height: 1.3;">Invite-Only Founders' Guild</div>
+        </div>
       </div>
 
-      <nav id="mainNav">
-        <button class="nav-btn active" data-tab="portal" onclick="switchTab('portal')">Member Portal</button>
-        <button class="nav-btn" data-tab="calculators" onclick="switchTab('calculators')">Calculators (3)</button>
-        <button class="nav-btn" data-tab="suppliers" onclick="switchTab('suppliers')">Suppliers</button>
-        <button class="nav-btn" data-tab="resources" onclick="switchTab('resources')">Resources</button>
-        <button class="nav-btn" data-tab="apply" onclick="switchTab('apply')">Apply / Review</button>
-      </nav>
-
-      <div class="auth-bar" id="authBar">
-        <button class="btn btn-sm" onclick="openAuthModal('login')">Sign In</button>
-        <button class="btn btn-sm btn-primary" onclick="openAuthModal('register')">Join w/ Invite</button>
+      <div class="view-tabs">
+        <button id="navLanding" class="tab-btn" onclick="showSection('landing')">1. Public Landing</button>
+        <button id="navPortal" class="tab-btn active" onclick="enterPortal()">2. Member Portal</button>
       </div>
+
+      <button class="theme-btn" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Mode</span>
+      </button>
     </div>
   </header>
 
-  <div class="container">
-    <section class="hero">
-      <div class="hero-card">
-        <div class="pill" style="margin-bottom: 12px;">Member-Verified Craft Network</div>
-        <h1>Practical build intelligence, calculators &amp; trusted suppliers.</h1>
-        <p>
-          A calm, structured workspace for builders, site leads, and technical operators. Share field notes,
-          run quick material &amp; power estimates, vet suppliers, and coordinate club membership.
+  <!-- SECTION 1: PUBLIC LANDING -->
+  <main id="section-landing" class="section">
+    <div class="container">
+      <section style="text-align: center; max-width: 760px; margin: 0 auto 44px;">
+        <span class="pill pill-gold">INVITE-ONLY CURATED COMMUNITY • MYANMAR</span>
+        <h1 class="serif" style="font-size: 36px; line-height: 1.35; margin: 16px 0;">
+          အရင်းအနှီးနည်းနည်းဖြင့် လုပ်ငန်းငယ် စတင်တည်ဆောက်သူများ၏ သီးသန့်စုဝေးရာ
+        </h1>
+        <p style="color: var(--muted); font-size: 16px;">
+          Telegram Group များကဲ့သို့ Spam နှင့် ကြော်ငြာများ ပွထမနေဘဲ စိစစ်ပြီးသား Supplier များ၊ လက်တွေ့ Margin တွက်ချက်မှုများနှင့် အရည်အသွေးပြည့်မီသော လုပ်ငန်းရှင်ချင်း ချိတ်ဆက်တည်ဆောက်မည့် Private Portal။
         </p>
-        <div class="row">
-          <button class="btn btn-primary" onclick="switchTab('calculators')">Open Calculators</button>
-          <button class="btn" onclick="switchTab('portal')">Browse Discussions</button>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <h3 style="font-size: 1.4rem; margin-bottom: 12px;">Live Workspace Snapshot</h3>
-        <div class="hero-stats">
-          <div class="stat-box">
-            <div class="stat-num" id="statPosts">—</div>
-            <div class="stat-label">Field Posts</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statSuppliers">—</div>
-            <div class="stat-label">Suppliers</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="statResources">—</div>
-            <div class="stat-label">Resources</div>
-          </div>
-        </div>
-        <p class="meta" style="margin-top: 14px;" id="sessionStatusText">
-          Checking session status...
-        </p>
-      </div>
-    </section>
-
-    <main>
-      <!-- 1. MEMBER PORTAL (POSTS, VOTES, COMMENTS) -->
-      <section id="sec-portal" class="section active">
-        <div class="section-header">
-          <div>
-            <h2>Member Portal &amp; Field Notes</h2>
-            <p class="meta">Discuss execution workflows, troubleshooting, and vendor feedback.</p>
-          </div>
-          <div class="row">
-            <input type="search" id="postSearch" placeholder="Search posts..." style="width: 200px;" oninput="loadPosts()" />
-            <select id="postCategoryFilter" style="width: 150px;" onchange="loadPosts()">
-              <option value="all">All Categories</option>
-              <option value="General">General</option>
-              <option value="Field Ops">Field Ops</option>
-              <option value="Materials">Materials</option>
-              <option value="Solar & Power">Solar &amp; Power</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-2" style="align-items: start;">
-          <div class="stack" id="postsList">
-            <div class="card meta">Loading posts...</div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Publish a Field Note</h3>
-            <form id="createPostForm" onsubmit="handleCreatePost(event)" class="stack">
-              <div>
-                <label for="postTitle">Title</label>
-                <input id="postTitle" required placeholder="e.g., Blockboard edge banding tip or FTTH splice checklist" />
-              </div>
-              <div>
-                <label for="postCategory">Category</label>
-                <select id="postCategory">
-                  <option value="General">General</option>
-                  <option value="Field Ops">Field Ops</option>
-                  <option value="Materials">Materials</option>
-                  <option value="Solar &amp; Power">Solar &amp; Power</option>
-                </select>
-              </div>
-              <div>
-                <label for="postContent">Details</label>
-                <textarea id="postContent" rows="4" required placeholder="Write clear, practical notes for fellow members..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Publish Post</button>
-            </form>
-          </div>
+        <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="#apply-section" class="btn btn-primary">Founding Cohort 20 လျှောက်ထားရန်</a>
+          <button class="btn btn-outline" onclick="openInviteModal('login')">Sign In / Invite Code</button>
         </div>
       </section>
 
-      <!-- 2. CALCULATORS (3 CALCULATORS) -->
-      <section id="sec-calculators" class="section">
-        <div class="section-header">
-          <div>
-            <h2>Estimation Calculators</h2>
-            <p class="meta">Three practical calculators for everyday build, solar backup, and project budgeting.</p>
-          </div>
-        </div>
-
-        <div class="calc-tabs">
-          <button class="calc-tab active" data-calc="sheet" onclick="switchCalc('sheet')">1. Sheet &amp; Flooring Estimator</button>
-          <button class="calc-tab" data-calc="solar" onclick="switchCalc('solar')">2. Solar &amp; Battery Load Sizing</button>
-          <button class="calc-tab" data-calc="budget" onclick="switchCalc('budget')">3. Project Cost &amp; Contingency</button>
-        </div>
-
-        <!-- Calculator 1 -->
-        <div id="calc-sheet" class="card grid-2" style="align-items: start;">
-          <div class="stack">
-            <h3 style="font-size: 1.5rem;">1. Board / Tile / Flooring Estimator</h3>
-            <div class="grid-2">
-              <div>
-                <label for="shLength">Area Length (ft)</label>
-                <input type="number" id="shLength" value="12" min="0.1" step="0.1" oninput="calcSheet()" />
-              </div>
-              <div>
-                <label for="shWidth">Area Width (ft)</label>
-                <input type="number" id="shWidth" value="10" min="0.1" step="0.1" oninput="calcSheet()" />
-              </div>
-            </div>
-            <div class="grid-2">
-              <div>
-                <label for="shUnitSqft">Single Unit Coverage (sq ft)</label>
-                <input type="number" id="shUnitSqft" value="32" min="1" step="0.5" oninput="calcSheet()" />
-              </div>
-              <div>
-                <label for="shWastePct">Wastage / Offcut (%)</label>
-                <input type="number" id="shWastePct" value="10" min="0" max="50" step="1" oninput="calcSheet()" />
-              </div>
+      <section id="apply-section" class="card" style="max-width: 680px; margin: 0 auto;">
+        <span class="pill pill-gold">COHORT #01 APPLICATION • 4 SPOTS LEFT</span>
+        <h2 class="serif" style="font-size: 26px; margin-top: 8px;">Founding Cohort 20 ဝင်ခွင့်လျှောက်လွှာ</h2>
+        <form id="appForm" onsubmit="submitApplication(event)">
+          <div class="grid-2">
+            <div>
+              <label>အမည်အရင်း (Real Identity)</label>
+              <input type="text" id="appName" required placeholder="ဥပမာ - ကိုအောင်ကျော်" />
             </div>
             <div>
-              <label for="shUnitPrice">Price per Sheet / Box (MMK)</label>
-              <input type="number" id="shUnitPrice" value="45000" min="0" step="500" oninput="calcSheet()" />
+              <label>Email (Account / Follow-up)</label>
+              <input type="email" id="appEmail" required placeholder="member@example.com" />
             </div>
           </div>
-
-          <div class="result-panel" id="res-sheet"></div>
-        </div>
-
-        <!-- Calculator 2 -->
-        <div id="calc-solar" class="card grid-2" style="align-items: start; display: none;">
-          <div class="stack">
-            <h3 style="font-size: 1.5rem;">2. Solar &amp; Battery Backup Estimator</h3>
-            <div class="grid-2">
-              <div>
-                <label for="solDailyKwh">Daily Load (kWh / day)</label>
-                <input type="number" id="solDailyKwh" value="6.5" min="0.5" step="0.1" oninput="calcSolar()" />
-              </div>
-              <div>
-                <label for="solPeakSun">Peak Sun Hours (hrs / day)</label>
-                <input type="number" id="solPeakSun" value="4.5" min="1" max="8" step="0.1" oninput="calcSolar()" />
-              </div>
+          <div class="grid-2">
+            <div>
+              <label>Viber / ဖုန်းနံပါတ်</label>
+              <input type="text" id="appPhone" required placeholder="09-79xxxxxxx" />
             </div>
-            <div class="grid-2">
-              <div>
-                <label for="solPanelW">Panel Wattage (W)</label>
-                <input type="number" id="solPanelW" value="590" min="100" step="10" oninput="calcSolar()" />
-              </div>
-              <div>
-                <label for="solBattV">Battery System Voltage (V)</label>
-                <select id="solBattV" onchange="calcSolar()">
-                  <option value="24">24V</option>
-                  <option value="48" selected>48V</option>
-                  <option value="12">12V</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div>
-                <label for="solAutonomy">Backup Autonomy (Days)</label>
-                <input type="number" id="solAutonomy" value="1" min="0.5" max="5" step="0.5" oninput="calcSolar()" />
-              </div>
-              <div>
-                <label for="solDod">Usable Depth of Discharge (%)</label>
-                <input type="number" id="solDod" value="80" min="30" max="95" step="5" oninput="calcSolar()" />
-              </div>
+            <div>
+              <label>လုပ်ငန်းအမျိုးအစား (Craft / Domain)</label>
+              <input type="text" id="appSpecialty" placeholder="F&B, Packaging, Skincare..." />
             </div>
           </div>
-
-          <div class="result-panel" id="res-solar"></div>
-        </div>
-
-        <!-- Calculator 3 -->
-        <div id="calc-budget" class="card grid-2" style="align-items: start; display: none;">
-          <div class="stack">
-            <h3 style="font-size: 1.5rem;">3. Project Cost &amp; Contingency Estimator</h3>
-            <div class="grid-2">
-              <div>
-                <label for="budMaterials">Materials Cost (MMK)</label>
-                <input type="number" id="budMaterials" value="1500000" min="0" step="10000" oninput="calcBudget()" />
-              </div>
-              <div>
-                <label for="budLabor">Labor / Installation (MMK)</label>
-                <input type="number" id="budLabor" value="650000" min="0" step="10000" oninput="calcBudget()" />
-              </div>
-            </div>
-            <div class="grid-2">
-              <div>
-                <label for="budLogistics">Transport &amp; Misc (MMK)</label>
-                <input type="number" id="budLogistics" value="150000" min="0" step="5000" oninput="calcBudget()" />
-              </div>
-              <div>
-                <label for="budContingency">Contingency Buffer (%)</label>
-                <input type="number" id="budContingency" value="15" min="0" max="60" step="1" oninput="calcBudget()" />
-              </div>
-            </div>
+          <label>လက်ရှိ တည်ဆောက်နေပုံနှင့် ရှေ့ ၃ လအတွင်း ရည်မှန်းချက်</label>
+          <textarea id="appPitch" rows="3" required placeholder="လက်ရှိလုပ်ငန်းအခြေအနေ သို့မဟုတ် လိုအပ်ချက်ကို ရေးပေးပါ..."></textarea>
+          <div style="margin-top: 18px;">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">လျှောက်လွှာတင်သွင်းမည်</button>
           </div>
-
-          <div class="result-panel" id="res-budget"></div>
+        </form>
+        <div id="appReceipt" style="display: none; margin-top: 18px; padding: 14px; border-radius: 10px; background: var(--elevated); border: 1px solid var(--gold);">
+          <div style="font-weight: 700; color: var(--gold-text);">✓ လျှောက်လွှာ လက်ခံရရှိပြီးပါပြီ</div>
+          <p id="receiptText" style="font-size: 13px; margin-top: 4px;"></p>
         </div>
       </section>
+    </div>
+  </main>
 
-      <!-- 3. VERIFIED SUPPLIERS -->
-      <section id="sec-suppliers" class="section">
-        <div class="section-header">
-          <div>
-            <h2>Verified Suppliers</h2>
-            <p class="meta">Member-vetted suppliers by trade, township, and rating.</p>
-          </div>
-          <div class="row">
-            <input type="search" id="supSearch" placeholder="Search supplier or township..." style="width: 220px;" oninput="loadSuppliers()" />
-            <select id="supTradeFilter" style="width: 150px;" onchange="loadSuppliers()">
-              <option value="all">All Trades</option>
-              <option value="Timber &amp; Boards">Timber &amp; Boards</option>
-              <option value="Electrical &amp; Solar">Electrical &amp; Solar</option>
-              <option value="Hardware &amp; Tools">Hardware &amp; Tools</option>
-              <option value="Fiber &amp; Network">Fiber &amp; Network</option>
-            </select>
-          </div>
+  <!-- SECTION 2: MEMBER PORTAL -->
+  <section id="section-portal" class="section active">
+    <div class="container">
+      <!-- Portal Top Session & Auth Bar -->
+      <div class="card" style="padding: 16px 22px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <span class="pill pill-gold">CLOUDFLARE D1 + HONO API CONNECTED</span>
+          <span id="sessionStatusText" style="font-size: 13px; color: var(--muted); margin-left: 8px;">Session စစ်ဆေးနေပါသည်...</span>
         </div>
 
-        <div class="grid-2" style="align-items: start;">
-          <div class="stack" id="suppliersList">
-            <div class="card meta">Loading suppliers...</div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Add Verified Supplier</h3>
-            <p class="meta" style="margin-bottom: 12px;">Requires <strong>founding</strong> or <strong>admin</strong> role.</p>
-            <form onsubmit="handleAddSupplier(event)" class="stack">
-              <div>
-                <label for="supName">Supplier Name</label>
-                <input id="supName" required placeholder="e.g., Shwe Pyi Thar Timber &amp; Board" />
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label for="supTrade">Trade</label>
-                  <select id="supTrade">
-                    <option value="Timber &amp; Boards">Timber &amp; Boards</option>
-                    <option value="Electrical &amp; Solar">Electrical &amp; Solar</option>
-                    <option value="Hardware &amp; Tools">Hardware &amp; Tools</option>
-                    <option value="Fiber &amp; Network">Fiber &amp; Network</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="supTownship">Township / Area</label>
-                  <input id="supTownship" required placeholder="e.g., Hlaing / North Dagon" />
-                </div>
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label for="supContact">Contact Info</label>
-                  <input id="supContact" placeholder="Phone or address" />
-                </div>
-                <div>
-                  <label for="supRating">Rating (1.0 - 5.0)</label>
-                  <input type="number" id="supRating" value="4.5" min="1" max="5" step="0.1" />
-                </div>
-              </div>
-              <div>
-                <label for="supNotes">Notes</label>
-                <textarea id="supNotes" rows="3" placeholder="Delivery reliability, pricing terms, quality notes..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Save Supplier</button>
-            </form>
-          </div>
+        <div id="authControls" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button class="btn btn-outline btn-sm" onclick="openInviteModal('login')">Sign In</button>
+          <button class="btn btn-primary btn-sm" onclick="openInviteModal('register')">Join w/ Invite</button>
         </div>
-      </section>
-
-      <!-- 4. RESOURCES -->
-      <section id="sec-resources" class="section">
-        <div class="section-header">
-          <div>
-            <h2>Reference Resources</h2>
-            <p class="meta">Checklists, spec sheets, templates, and field guides.</p>
-          </div>
-          <input type="search" id="resSearch" placeholder="Search resources..." style="width: 220px;" oninput="loadResources()" />
-        </div>
-
-        <div class="grid-2" style="align-items: start;">
-          <div class="stack" id="resourcesList">
-            <div class="card meta">Loading resources...</div>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Add Resource</h3>
-            <p class="meta" style="margin-bottom: 12px;">Requires <strong>founding</strong> or <strong>admin</strong> role.</p>
-            <form onsubmit="handleAddResource(event)" class="stack">
-              <div>
-                <label for="resTitle">Title</label>
-                <input id="resTitle" required placeholder="e.g., FTTH Drop Cable Acceptance Checklist" />
-              </div>
-              <div>
-                <label for="resCategory">Category</label>
-                <select id="resCategory">
-                  <option value="Guide">Guide</option>
-                  <option value="Checklist">Checklist</option>
-                  <option value="Template">Template</option>
-                  <option value="Spec">Spec</option>
-                </select>
-              </div>
-              <div>
-                <label for="resUrl">Reference URL (optional)</label>
-                <input type="url" id="resUrl" placeholder="https://..." />
-              </div>
-              <div>
-                <label for="resSummary">Summary</label>
-                <textarea id="resSummary" rows="3" required placeholder="Key takeaways and when to use this resource..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">Add Resource</button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. APPLY & APPLICATION REVIEW -->
-      <section id="sec-apply" class="section">
-        <div class="section-header">
-          <div>
-            <h2>Membership Application &amp; Review</h2>
-            <p class="meta">Submit a new membership request or review pending applications.</p>
-          </div>
-        </div>
-
-        <div class="grid-2" style="align-items: start;">
-          <div class="card">
-            <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Apply for Membership</h3>
-            <form onsubmit="handleSubmitApplication(event)" class="stack">
-              <div>
-                <label for="appName">Full Name</label>
-                <input id="appName" required placeholder="Your full name" />
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label for="appEmail">Email</label>
-                  <input type="email" id="appEmail" required placeholder="you@example.com" />
-                </div>
-                <div>
-                  <label for="appPhone">Phone (optional)</label>
-                  <input id="appPhone" placeholder="+95 9..." />
-                </div>
-              </div>
-              <div class="grid-2">
-                <div>
-                  <label for="appSpecialty">Primary Craft / Domain</label>
-                  <input id="appSpecialty" placeholder="e.g., Woodworking, Solar, FTTH Ops" />
-                </div>
-                <div>
-                  <label for="appPortfolio">Portfolio / Link (optional)</label>
-                  <input type="url" id="appPortfolio" placeholder="https://..." />
-                </div>
-              </div>
-              <div>
-                <label for="appPitch">Introduction &amp; Contribution</label>
-                <textarea id="appPitch" rows="4" required placeholder="Share what you build and how you contribute..."></textarea>
-              </div>
-              <button type="submit" class="btn btn-accent">Submit Application</button>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="space-between" style="margin-bottom: 12px;">
-              <h3 style="font-size: 1.5rem;">Applications Queue</h3>
-              <button class="btn btn-sm" onclick="loadApplications()">Refresh</button>
-            </div>
-            <p class="meta" style="margin-bottom: 12px;">
-              Viewing requires <strong>founding</strong> or <strong>admin</strong>; status changes require <strong>admin</strong>.
-            </p>
-            <div id="applicationsList" class="stack">
-              <div class="meta">Sign in as founding or admin to view applications.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- AUTH MODAL -->
-  <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
-    <div class="modal">
-      <div class="space-between" style="margin-bottom: 16px;">
-        <h3 id="authModalTitle" style="font-size: 1.7rem;">Sign In</h3>
-        <button class="btn btn-sm" onclick="closeAuthModal()">Close</button>
       </div>
 
-      <form id="loginForm" onsubmit="handleLogin(event)" class="stack">
+      <div class="portal-grid">
+        <!-- LEFT SIDEBAR: PASSPORT & GUILD CHARTER -->
+        <aside class="card card-gold">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span id="passportBadge" class="pill pill-free">GUEST VIEW</span>
+            <span id="passportStatusDot" style="font-size: 12px; color: var(--muted); font-weight: 600;">● Read-Only</span>
+          </div>
+
+          <h3 id="passportName" style="margin-top: 14px; font-size: 19px;">Founders' Guild Member</h3>
+          <p id="passportSub" style="font-size: 13px; color: var(--muted);">Artisanal F&amp;B &amp; Build Log • Yangon</p>
+
+          <div style="margin-top: 14px;">
+            <div class="meta-row">
+              <span style="color: var(--muted);">Access Role</span>
+              <strong id="passportTier">Guest / Associate</strong>
+            </div>
+            <div class="meta-row">
+              <span style="color: var(--muted);">Build Log Streak</span>
+              <strong id="passportStreak">Active Guild</strong>
+            </div>
+            <div class="meta-row">
+              <span style="color: var(--muted);">Next Hot-Seat</span>
+              <strong>Sunday, 8:00 PM</strong>
+            </div>
+          </div>
+
+          <div style="background: var(--elevated); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 16px; font-size: 12px; color: var(--muted);">
+            <div style="font-weight: 700; color: var(--text); margin-bottom: 6px;">Guild Charter (စည်းမျဉ်းအကျဉ်း)</div>
+            <div>• Spam / MLM / Affiliate ကြော်ငြာ လုံးဝမတင်ရ</div>
+            <div>• ခွင့်ပြုချက်မရှိဘဲ Cold-DM မပို့ရ</div>
+            <div>• Supplier အချက်အလက် ပြင်ပမမျှဝေရ</div>
+          </div>
+        </aside>
+
+        <!-- RIGHT MAIN: SUB-TABS -->
         <div>
-          <label for="loginEmail">Email</label>
-          <input type="email" id="loginEmail" required />
+          <div class="subtab-bar" role="tablist" aria-label="Member Portal Sections">
+            <button id="subtab-feed" class="subtab-btn active" onclick="switchSubtab('feed', this)">Community Feed</button>
+            <button id="subtab-suppliers" class="subtab-btn" onclick="switchSubtab('suppliers', this)">Verified Suppliers</button>
+            <button id="subtab-vault" class="subtab-btn" onclick="switchSubtab('vault', this)">Resource Vault</button>
+          </div>
+
+          <!-- SUB-PANEL 1: COMMUNITY FEED -->
+          <div id="panel-feed" class="subpanel active">
+            <!-- PRO / MEMBER COMPOSER -->
+            <div id="composerPro" class="card" style="margin-bottom: 20px;">
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <select id="postCategory" style="width: auto; margin-top: 0;">
+                  <option value="Ask for Help">Ask for Help</option>
+                  <option value="Build Log">Build Log</option>
+                  <option value="Resource/Tip">Resource/Tip</option>
+                  <option value="Collab/Offer">Collab/Offer</option>
+                </select>
+                <select id="postVisibility" style="width: auto; margin-top: 0;">
+                  <option value="pro">Pro / Founding Only</option>
+                  <option value="public">Public (Associate ပါ ဖတ်နိုင်သည်)</option>
+                </select>
+              </div>
+              <input id="postTitle" type="text" placeholder="ဆွေးနွေးလိုသည့် ခေါင်းစဉ်တို..." />
+              <textarea id="postBody" rows="3" placeholder="လက်တွေ့ကြုံတွေ့နေရသည့် အခြေအနေ၊ ကုန်ကျစရိတ် အတွေ့အကြုံ သို့မဟုတ် လစဉ် Build Log ကို ရေးသားပါ..."></textarea>
+              <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span style="font-size: 12px; color: var(--muted);">Quality over Quantity • ကြော်ငြာစာသားများ ရှောင်ကြဉ်ပါ</span>
+                <button class="btn btn-primary btn-sm" onclick="publishPost()">Post တင်မည်</button>
+              </div>
+            </div>
+
+            <!-- SIGN-IN / RESTRICTED BANNER -->
+            <div id="composerFree" class="lock-banner" style="display: none; margin-bottom: 20px;">
+              <div>
+                <strong id="freeBannerTitle">Member Sign-In Required to Publish</strong>
+                <p id="freeBannerDesc" style="font-size: 13px; color: var(--muted);">Public Post များကို ဖတ်ရှုနိုင်ပါသည်။ Post တင်ရန်နှင့် Pro Thread များ ဝင်ရောက်ရန် Member Account ဖြင့် ဝင်ရောက်ပါ။</p>
+              </div>
+              <button class="btn btn-gold btn-sm" onclick="openInviteModal('login')">Sign In / Join</button>
+            </div>
+
+            <!-- CATEGORY FILTER CHIPS + REFRESH -->
+            <div class="filter-row">
+              <div class="filter-bar" style="margin-bottom: 0;">
+                <button class="filter-chip active" onclick="filterPosts('All', this)">All Topics</button>
+                <button class="filter-chip" onclick="filterPosts('Ask for Help', this)">Ask for Help</button>
+                <button class="filter-chip" onclick="filterPosts('Build Log', this)">Build Log</button>
+                <button class="filter-chip" onclick="filterPosts('Resource/Tip', this)">Resource/Tip</button>
+                <button class="filter-chip" onclick="filterPosts('Collab/Offer', this)">Collab/Offer</button>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="loadPostsFromApi()">Refresh Feed</button>
+            </div>
+
+            <!-- FEED STREAM -->
+            <div id="feedContainer" style="display: flex; flex-direction: column; gap: 16px;"></div>
+          </div>
+
+          <!-- SUB-PANEL 2: VERIFIED SUPPLIERS -->
+          <div id="panel-suppliers" class="subpanel">
+            <div class="card" style="margin-bottom: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                <div>
+                  <span class="pill pill-gold">VERIFIED SUPPLIER DIRECTORY</span>
+                  <h3 class="serif" style="font-size: 22px; margin-top: 6px;">စိစစ်ပြီးသား ကုန်ကြမ်းနှင့် ထုပ်ပိုးမှု Supplier များ</h3>
+                </div>
+                <span id="supplierAccessBadge" class="pill pill-free">Viber Locked</span>
+              </div>
+              <p style="font-size: 13px; color: var(--muted);">
+                အဖွဲ့ဝင်များ လက်တွေ့မှာယူစမ်းသပ်ပြီး ဈေးနှုန်း၊ MOQ နှင့် အရည်အသွေး စစ်ဆေးထားသော Supplier များ ဖြစ်ပါသည်။ Contact / Viber အချက်အလက်ကို Founding / Admin Member များသာ ကြည့်ရှုပြီး Copy ကူးယူနိုင်ပါသည်။
+              </p>
+
+              <div class="supplier-toolbar" style="margin-top: 14px;">
+                <div class="supplier-search">
+                  <input type="text" id="supplierSearchInput" oninput="renderSuppliers()" placeholder="Supplier အမည်၊ ပစ္စည်း သို့မဟုတ် မှတ်ချက် ရှာရန်..." />
+                </div>
+                <select id="supplierCategorySelect" onchange="renderSuppliers()" style="width: auto; min-width: 190px; margin-top: 0;">
+                  <option value="All">All Categories</option>
+                  <option value="Packaging & Bottles">Packaging &amp; Bottles</option>
+                  <option value="Printing & Labels">Printing &amp; Labels</option>
+                  <option value="F&B Ingredients">F&amp;B Ingredients</option>
+                  <option value="Logistics & Fulfillment">Logistics &amp; Fulfillment</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="supplierContainer" class="grid-2"></div>
+          </div>
+
+          <!-- SUB-PANEL 3: RESOURCE VAULT (3 CALCULATORS + RESOURCES) -->
+          <div id="panel-vault" class="subpanel">
+            <div class="card" style="margin-bottom: 20px;">
+              <span class="pill pill-gold">RESOURCE VAULT • BUSINESS CALCULATORS</span>
+              <h3 class="serif" style="font-size: 22px; margin-top: 6px;">လုပ်ငန်းငယ် တွက်ချက်မှု Toolkit (၃ မျိုး)</h3>
+              <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+                အရင်းအနှီးနည်းနည်းဖြင့် စတင်ချိန်တွင် မှန်းဆပြီး မလုပ်မိစေရန် Unit Margin၊ အရင်းကြေကာလ (Payback) နှင့် Promo / Bundle တွက်ချက်မှုများကို တိုက်ရိုက်စမ်းသပ်တွက်ချက်နိုင်ပါသည်။
+              </p>
+            </div>
+
+            <div class="grid-3">
+              <!-- CALCULATOR 1: UNIT & BREAK-EVEN -->
+              <div class="card card-gold">
+                <span class="pill pill-gold">CALCULATOR 01</span>
+                <h4 style="font-size: 17px; margin-top: 8px;">Unit &amp; Break-Even</h4>
+                <p style="font-size: 12px; color: var(--muted);">တစ်ယူနစ် အမြတ်နှင့် အရင်းကျေ ရောင်းအားကို တွက်ရန်</p>
+
+                <label>ရောင်းဈေး / Unit Price (MMK)</label>
+                <input type="number" id="bePrice" value="8500" min="0" oninput="calcBreakEven()" />
+
+                <label>တစ်ယူနစ် ကုန်ကျစရိတ် / Variable Cost (MMK)</label>
+                <input type="number" id="beVarCost" value="4800" min="0" oninput="calcBreakEven()" />
+
+                <label>လစဉ် ပုံမှန်စရိတ် / Monthly Fixed Cost (MMK)</label>
+                <input type="number" id="beFixedCost" value="450000" min="0" oninput="calcBreakEven()" />
+
+                <div id="beResult" class="calc-result-box"></div>
+              </div>
+
+              <!-- CALCULATOR 2: START-UP CAPITAL & PAYBACK -->
+              <div class="card card-gold">
+                <span class="pill pill-gold">CALCULATOR 02</span>
+                <h4 style="font-size: 17px; margin-top: 8px;">Start-Up Capital &amp; Payback</h4>
+                <p style="font-size: 12px; color: var(--muted);">ကနဦးရင်းနှီးငွေ ပြန်ရမည့် လအရေအတွက်ကို တွက်ရန်</p>
+
+                <label>ကနဦး ရင်းနှီးမြှုပ်နှံမှု / Initial Capital (MMK)</label>
+                <input type="number" id="pbCapital" value="1500000" min="0" oninput="calcPayback()" />
+
+                <label>လစဉ် ခန့်မှန်းဝင်ငွေ / Monthly Revenue (MMK)</label>
+                <input type="number" id="pbRevenue" value="1200000" min="0" oninput="calcPayback()" />
+
+                <label>လစဉ် လည်ပတ်စရိတ် / Monthly Operating Cost (MMK)</label>
+                <input type="number" id="pbOpCost" value="850000" min="0" oninput="calcPayback()" />
+
+                <div id="pbResult" class="calc-result-box"></div>
+              </div>
+
+              <!-- CALCULATOR 3: PROMO DISCOUNT & BUNDLE -->
+              <div class="card card-gold">
+                <span class="pill pill-gold">CALCULATOR 03</span>
+                <h4 style="font-size: 17px; margin-top: 8px;">Promo Discount &amp; Bundle</h4>
+                <p style="font-size: 12px; color: var(--muted);">Discount / Bundle ရောင်းချချိန် Margin ကျန်မကျန် တွက်ရန်</p>
+
+                <label>ပုံမှန် ၁ ခု ဈေးနှုန်း / Regular Price (MMK)</label>
+                <input type="number" id="prRegPrice" value="10000" min="0" oninput="calcPromoBundle()" />
+
+                <label>လျှော့ဈေး ရာခိုင်နှုန်း / Promo Discount (%)</label>
+                <input type="number" id="prDiscount" value="15" min="0" max="100" oninput="calcPromoBundle()" />
+
+                <label>Bundle ရောင်းဈေး / Bundle Price (MMK)</label>
+                <input type="number" id="prBundlePrice" value="25000" min="0" oninput="calcPromoBundle()" />
+
+                <label>Bundle ထဲပါ ပစ္စည်းကုန်ကျစရိတ်ပေါင်း / Bundle Cost (MMK)</label>
+                <input type="number" id="prBundleCost" value="15500" min="0" oninput="calcPromoBundle()" />
+
+                <div id="prResult" class="calc-result-box"></div>
+              </div>
+            </div>
+
+            <!-- BACKEND RESOURCES LIST -->
+            <div class="card" style="margin-top: 22px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+                <h4 class="serif" style="font-size: 20px;">Curated Guild Resources (D1)</h4>
+                <button class="btn btn-outline btn-sm" onclick="loadResourcesFromApi()">Refresh Resources</button>
+              </div>
+              <div id="resourcesContainer" class="grid-2">
+                <div style="font-size: 13px; color: var(--muted);">Loading resources...</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" required />
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH / INVITE MODAL -->
+  <div id="inviteModal" class="modal-backdrop" onclick="if(event.target===this) closeInviteModal()">
+    <div class="card card-gold modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="pill pill-gold">MEMBER AUTHENTICATION</span>
+        <button onclick="closeInviteModal()" style="background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer;">✕</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="modalLoginForm" onsubmit="handleApiLogin(event)" style="margin-top: 10px;">
+        <h3 class="serif" style="font-size: 22px;">Member Sign In</h3>
+        <label>Email</label>
+        <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        <label>Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" />
+        <div style="margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">ဝင်ရောက်မည်</button>
+          <button type="button" class="btn btn-outline" onclick="switchAuthMode('register')">Invite Code ဖြင့် စာရင်းသွင်းရန်</button>
         </div>
-        <button type="submit" class="btn btn-primary">Sign In</button>
-        <p class="meta">
-          Need an account? <a href="#" onclick="event.preventDefault(); openAuthModal('register')">Register with Invite Code</a>
-        </p>
       </form>
 
-      <form id="registerForm" onsubmit="handleRegister(event)" class="stack" style="display: none;">
-        <div>
-          <label for="regName">Full Name</label>
-          <input id="regName" required />
-        </div>
-        <div>
-          <label for="regEmail">Email</label>
-          <input type="email" id="regEmail" required />
-        </div>
-        <div>
-          <label for="regPassword">Password (min 8 chars)</label>
-          <input type="password" id="regPassword" minlength="8" required />
-        </div>
-        <div>
-          <label for="regInvite">Invite Code</label>
-          <input id="regInvite" required placeholder="BCM-FND-017 / BCM-ASC-101 / BCM-ADM-001" style="text-transform: uppercase;" />
-        </div>
-        <button type="submit" class="btn btn-accent">Create Account</button>
-        <p class="meta">
-          Already have an account? <a href="#" onclick="event.preventDefault(); openAuthModal('login')">Sign In</a>
+      <!-- REGISTER WITH INVITE CODE FORM -->
+      <form id="modalRegisterForm" onsubmit="handleApiRegister(event)" style="display: none; margin-top: 10px;">
+        <h3 class="serif" style="font-size: 22px;">Join with Invite Code</h3>
+        <label>အမည်အရင်း (Full Name)</label>
+        <input type="text" id="regName" required placeholder="ဥပမာ - ကိုသက်ပိုင်စိုး" />
+        <label>Email</label>
+        <input type="email" id="regEmail" required placeholder="you@example.com" />
+        <label>Password (အနည်းဆုံး 8 လုံး)</label>
+        <input type="password" id="regPassword" minlength="8" required placeholder="••••••••" />
+        <label>Invite Code</label>
+        <input type="text" id="regInviteCode" value="BCM-FND-017" required />
+        <p style="font-size: 12px; color: var(--muted); margin-top: 6px;">
+          <strong>BCM-FND-017</strong> → Founding • <strong>BCM-ASC-101</strong> → Associate • <strong>BCM-ADM-001</strong> → Admin
         </p>
+        <div style="margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-gold" style="flex: 1;">Account ဖွင့်မည်</button>
+          <button type="button" class="btn btn-outline" onclick="switchAuthMode('login')">Sign In သို့</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
+    const STORAGE_KEYS = {
+      theme: 'bcm_theme',
+      openComments: 'bcm_open_comments_v1'
+    };
+
     const state = {
       user: null,
       posts: [],
       suppliers: [],
       resources: [],
-      openComments: new Set(),
+      currentCategory: 'All',
+      openComments: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.openComments) || '[]'))
     };
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, (m) => ({
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      }[ch]));
     }
 
-    function formatMmk(num) {
-      return `${Math.round(Number(num) || 0).toLocaleString()} MMK`;
+    function saveOpenComments() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.openComments, JSON.stringify([...state.openComments]));
+      } catch (err) {}
     }
 
-    async function apiFetch(url, options = {}) {
-      const res = await fetch(url, {
+    async function apiRequest(path, options = {}) {
+      const res = await fetch(path, {
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        },
+        ...options
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) {
@@ -944,542 +622,694 @@
       return data;
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.nav-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tab === tabName);
-      });
-      document.querySelectorAll('.section').forEach((s) => {
-        s.classList.toggle('active', s.id === `sec-${tabName}`);
-      });
-      if (tabName === 'apply') loadApplications();
+    function applyTheme(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, isDark ? 'dark' : 'light');
+      } catch (err) {}
     }
 
-    function switchCalc(calcId) {
-      document.querySelectorAll('.calc-tab').forEach((t) => {
-        t.classList.toggle('active', t.dataset.calc === calcId);
-      });
-      ['sheet', 'solar', 'budget'].forEach((id) => {
-        document.getElementById(`calc-${id}`).style.display = id === calcId ? 'grid' : 'none';
-      });
+    function toggleTheme() {
+      applyTheme(!document.body.classList.contains('dark'));
     }
 
-    // ==========================================
-    // 3 CALCULATORS
-    // ==========================================
-    function calcSheet() {
-      const len = Math.max(0, Number(document.getElementById('shLength').value) || 0);
-      const wid = Math.max(0, Number(document.getElementById('shWidth').value) || 0);
-      const unitSqft = Math.max(0.1, Number(document.getElementById('shUnitSqft').value) || 1);
-      const wastePct = Math.max(0, Number(document.getElementById('shWastePct').value) || 0);
-      const unitPrice = Math.max(0, Number(document.getElementById('shUnitPrice').value) || 0);
-
-      const netArea = len * wid;
-      const grossArea = netArea * (1 + wastePct / 100);
-      const unitsNeeded = Math.ceil(grossArea / unitSqft);
-      const totalCost = unitsNeeded * unitPrice;
-
-      document.getElementById('res-sheet').innerHTML = `
-        <h4 style="font-size: 1.25rem; margin-bottom: 10px;">Estimate Summary</h4>
-        <div class="result-row"><span>Net Surface Area</span><strong>${netArea.toFixed(1)} sq ft</strong></div>
-        <div class="result-row"><span>Area w/ ${wastePct}% Wastage</span><strong>${grossArea.toFixed(1)} sq ft</strong></div>
-        <div class="result-row"><span>Units / Sheets Required</span><strong>${unitsNeeded} units</strong></div>
-        <div class="result-row"><span>Estimated Material Cost</span><span class="result-total">${formatMmk(totalCost)}</span></div>
-      `;
+    function showSection(sec) {
+      document.getElementById('section-landing').classList.toggle('active', sec === 'landing');
+      document.getElementById('section-portal').classList.toggle('active', sec === 'portal');
+      document.getElementById('navLanding').classList.toggle('active', sec === 'landing');
+      document.getElementById('navPortal').classList.toggle('active', sec === 'portal');
     }
 
-    function calcSolar() {
-      const kwh = Math.max(0, Number(document.getElementById('solDailyKwh').value) || 0);
-      const sunHrs = Math.max(0.5, Number(document.getElementById('solPeakSun').value) || 4);
-      const panelW = Math.max(50, Number(document.getElementById('solPanelW').value) || 590);
-      const battV = Math.max(12, Number(document.getElementById('solBattV').value) || 48);
-      const days = Math.max(0.1, Number(document.getElementById('solAutonomy').value) || 1);
-      const dod = Math.min(95, Math.max(10, Number(document.getElementById('solDod').value) || 80)) / 100;
-
-      const requiredArrayW = (kwh * 1000) / (sunHrs * 0.8);
-      const panelsCount = Math.max(1, Math.ceil(requiredArrayW / panelW));
-      const requiredWh = (kwh * 1000 * days) / dod;
-      const requiredAh = Math.ceil(requiredWh / battV);
-
-      document.getElementById('res-solar').innerHTML = `
-        <h4 style="font-size: 1.25rem; margin-bottom: 10px;">Sizing Estimate</h4>
-        <div class="result-row"><span>Target PV Array</span><strong>${Math.ceil(requiredArrayW)} W</strong></div>
-        <div class="result-row"><span>Recommended Panels (${panelW}W)</span><span class="result-total">${panelsCount} panels</span></div>
-        <div class="result-row"><span>Battery Bank (${battV}V, ${Math.round(dod * 100)}% DoD)</span><span class="result-total">${requiredAh} Ah</span></div>
-        <div class="result-row"><span>Approx. Stored Energy</span><strong>${(requiredWh / 1000).toFixed(2)} kWh</strong></div>
-      `;
+    function enterPortal() {
+      showSection('portal');
+      loadPostsFromApi();
+      loadSuppliersFromApi();
+      loadResourcesFromApi();
     }
 
-    function calcBudget() {
-      const mat = Math.max(0, Number(document.getElementById('budMaterials').value) || 0);
-      const lab = Math.max(0, Number(document.getElementById('budLabor').value) || 0);
-      const log = Math.max(0, Number(document.getElementById('budLogistics').value) || 0);
-      const contPct = Math.max(0, Number(document.getElementById('budContingency').value) || 0);
+    function switchSubtab(tabName, btn) {
+      document.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        const target = document.getElementById('subtab-' + tabName);
+        if (target) target.classList.add('active');
+      }
 
-      const subtotal = mat + lab + log;
-      const buffer = subtotal * (contPct / 100);
-      const grandTotal = subtotal + buffer;
+      document.getElementById('panel-feed').classList.toggle('active', tabName === 'feed');
+      document.getElementById('panel-suppliers').classList.toggle('active', tabName === 'suppliers');
+      document.getElementById('panel-vault').classList.toggle('active', tabName === 'vault');
 
-      document.getElementById('res-budget').innerHTML = `
-        <h4 style="font-size: 1.25rem; margin-bottom: 10px;">Budget Breakdown</h4>
-        <div class="result-row"><span>Subtotal (Materials + Labor + Misc)</span><strong>${formatMmk(subtotal)}</strong></div>
-        <div class="result-row"><span>Contingency Reserve (${contPct}%)</span><strong>${formatMmk(buffer)}</strong></div>
-        <div class="result-row"><span>Total Recommended Budget</span><span class="result-total">${formatMmk(grandTotal)}</span></div>
-      `;
+      if (tabName === 'suppliers') loadSuppliersFromApi();
+      if (tabName === 'vault') {
+        runAllCalculators();
+        loadResourcesFromApi();
+      }
     }
 
-    // ==========================================
-    // AUTH & SESSION
-    // ==========================================
-    function openAuthModal(mode = 'login') {
-      document.getElementById('authModal').classList.add('open');
+    function openInviteModal(mode = 'login') {
+      switchAuthMode(mode);
+      document.getElementById('inviteModal').classList.add('open');
+    }
+
+    function closeInviteModal() {
+      document.getElementById('inviteModal').classList.remove('open');
+    }
+
+    function switchAuthMode(mode) {
       const isReg = mode === 'register';
-      document.getElementById('authModalTitle').textContent = isReg ? 'Join with Invite Code' : 'Sign In';
-      document.getElementById('loginForm').style.display = isReg ? 'none' : 'flex';
-      document.getElementById('registerForm').style.display = isReg ? 'flex' : 'none';
+      document.getElementById('modalLoginForm').style.display = isReg ? 'none' : 'block';
+      document.getElementById('modalRegisterForm').style.display = isReg ? 'block' : 'none';
     }
 
-    function closeAuthModal() {
-      document.getElementById('authModal').classList.remove('open');
+    function isProMember() {
+      return Boolean(state.user && ['founding', 'admin'].includes(state.user.role));
     }
 
-    function renderAuthBar() {
-      const bar = document.getElementById('authBar');
-      const statusText = document.getElementById('sessionStatusText');
+    function updateSessionUI() {
+      const statusEl = document.getElementById('sessionStatusText');
+      const authEl = document.getElementById('authControls');
+      const badge = document.getElementById('passportBadge');
+      const dot = document.getElementById('passportStatusDot');
+      const nameEl = document.getElementById('passportName');
+      const tierEl = document.getElementById('passportTier');
+      const proComp = document.getElementById('composerPro');
+      const freeBanner = document.getElementById('composerFree');
+      const supBadge = document.getElementById('supplierAccessBadge');
 
       if (state.user) {
-        bar.innerHTML = `
-          <span class="pill">${escapeHtml(state.user.role)}</span>
-          <span style="font-size: 0.86rem; font-weight: 600;">${escapeHtml(state.user.name)}</span>
-          <button class="btn btn-sm" onclick="handleLogout()">Sign Out</button>
+        const role = state.user.role || 'associate';
+        const isPro = ['founding', 'admin'].includes(role);
+
+        statusEl.textContent = `Signed in as ${state.user.name} (${role})`;
+        authEl.innerHTML = `
+          <span class="pill pill-gold">${escapeHtml(role.toUpperCase())}</span>
+          <button class="btn btn-outline btn-sm" onclick="handleApiLogout()">Sign Out</button>
         `;
-        statusText.textContent = `Signed in as ${state.user.name} (${state.user.role}).`;
+
+        badge.textContent = role === 'admin' ? 'GUILD ADMIN' : (role === 'founding' ? 'COHORT #16/20' : 'ASSOCIATE');
+        badge.className = isPro ? 'pill pill-gold' : 'pill pill-free';
+        dot.textContent = '● Verified';
+        dot.style.color = 'var(--gold-text)';
+        nameEl.textContent = state.user.name;
+        tierEl.textContent = role === 'admin' ? 'Club Admin' : (role === 'founding' ? 'Founding Builder (Pro)' : 'Associate Member');
+
+        proComp.style.display = 'block';
+        freeBanner.style.display = 'none';
+
+        if (supBadge) {
+          supBadge.textContent = isPro ? 'Full Access (Pro)' : 'Viber Locked';
+          supBadge.className = isPro ? 'pill pill-gold' : 'pill pill-free';
+        }
       } else {
-        bar.innerHTML = `
-          <button class="btn btn-sm" onclick="openAuthModal('login')">Sign In</button>
-          <button class="btn btn-sm btn-primary" onclick="openAuthModal('register')">Join w/ Invite</button>
+        statusEl.textContent = 'Guest session — Sign in with your account or invite code to post, vote & comment.';
+        authEl.innerHTML = `
+          <button class="btn btn-outline btn-sm" onclick="openInviteModal('login')">Sign In</button>
+          <button class="btn btn-primary btn-sm" onclick="openInviteModal('register')">Join w/ Invite</button>
         `;
-        statusText.textContent = 'Guest view — sign in with your member account or invite code to post & vote.';
+
+        badge.textContent = 'GUEST VIEW';
+        badge.className = 'pill pill-free';
+        dot.textContent = '● Read-Only';
+        dot.style.color = 'var(--muted)';
+        nameEl.textContent = 'Founders\' Guild Member';
+        tierEl.textContent = 'Guest';
+
+        proComp.style.display = 'none';
+        freeBanner.style.display = 'flex';
+        document.getElementById('freeBannerTitle').textContent = 'Member Sign-In Required';
+        document.getElementById('freeBannerDesc').textContent = 'Community Feed နှင့် Public အချက်အလက်များကို ကြည့်ရှုနိုင်ပြီး Post တင်ရန်၊ Vote ပေးရန်နှင့် Comment ရေးရန် Sign In ဝင်ရောက်ပါ။';
+
+        if (supBadge) {
+          supBadge.textContent = 'Viber Locked';
+          supBadge.className = 'pill pill-free';
+        }
       }
+
+      renderFeed();
+      renderSuppliers();
     }
 
     async function checkSession() {
       try {
-        const data = await apiFetch('/api/auth/me');
+        const data = await apiRequest('/api/auth/me');
         state.user = data.user || null;
-      } catch {
+      } catch (err) {
         state.user = null;
       }
-      renderAuthBar();
+      updateSessionUI();
     }
 
-    async function handleLogin(e) {
+    async function handleApiLogin(e) {
       e.preventDefault();
       try {
         const email = document.getElementById('loginEmail').value.trim();
         const password = document.getElementById('loginPassword').value;
-        const data = await apiFetch('/api/auth/login', {
+        const data = await apiRequest('/api/auth/login', {
           method: 'POST',
-          body: JSON.stringify({ email, password }),
+          body: JSON.stringify({ email, password })
         });
         state.user = data.user;
-        renderAuthBar();
-        closeAuthModal();
-        showToast(`Welcome back, ${state.user.name}`);
-        loadPosts();
-        loadApplications();
+        updateSessionUI();
+        closeInviteModal();
+        showToast(`✓ ကြိုဆိုပါတယ် ${state.user.name} (${state.user.role})`);
+        loadPostsFromApi();
+        loadSuppliersFromApi();
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    async function handleRegister(e) {
+    async function handleApiRegister(e) {
       e.preventDefault();
       try {
         const name = document.getElementById('regName').value.trim();
         const email = document.getElementById('regEmail').value.trim();
         const password = document.getElementById('regPassword').value;
-        const invite_code = document.getElementById('regInvite').value.trim().toUpperCase();
-        const data = await apiFetch('/api/auth/register', {
+        const invite_code = document.getElementById('regInviteCode').value.trim().toUpperCase();
+        const data = await apiRequest('/api/auth/register', {
           method: 'POST',
-          body: JSON.stringify({ name, email, password, invite_code }),
+          body: JSON.stringify({ name, email, password, invite_code })
         });
         state.user = data.user;
-        renderAuthBar();
-        closeAuthModal();
-        showToast(`Account created (${state.user.role})`);
-        loadPosts();
+        updateSessionUI();
+        closeInviteModal();
+        showToast(`✓ Account ဖန်တီးပြီးပါပြီ (${state.user.role})`);
+        loadPostsFromApi();
+        loadSuppliersFromApi();
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    async function handleLogout() {
+    async function handleApiLogout() {
       try {
-        await apiFetch('/api/auth/logout', { method: 'POST' });
+        await apiRequest('/api/auth/logout', { method: 'POST' });
         state.user = null;
-        renderAuthBar();
-        showToast('Signed out');
-        loadPosts();
+        updateSessionUI();
+        showToast('Sign out ပြီးပါပြီ။');
+        loadPostsFromApi();
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    // ==========================================
-    // POSTS, VOTES & COMMENTS
-    // ==========================================
-    async function loadPosts() {
-      const q = encodeURIComponent(document.getElementById('postSearch').value.trim());
-      const cat = encodeURIComponent(document.getElementById('postCategoryFilter').value);
+    function filterPosts(cat, btn) {
+      state.currentCategory = cat;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      loadPostsFromApi();
+    }
+
+    async function loadPostsFromApi() {
+      const catParam = state.currentCategory === 'All'
+        ? ''
+        : `?category=${encodeURIComponent(state.currentCategory)}`;
       try {
-        const data = await apiFetch(`/api/posts?q=${q}&category=${cat}`);
-        state.posts = data.posts || [];
-        document.getElementById('statPosts').textContent = state.posts.length;
-        renderPosts();
+        const data = await apiRequest(`/api/posts${catParam}`);
+        state.posts = Array.isArray(data.posts) ? data.posts : [];
+        renderFeed();
       } catch (err) {
-        document.getElementById('postsList').innerHTML = `<div class="card meta">${escapeHtml(err.message)}</div>`;
+        document.getElementById('feedContainer').innerHTML = `
+          <div class="card" style="color: var(--muted); font-size: 13px;">
+            Feed မခေါ်ယူနိုင်သေးပါ (${escapeHtml(err.message)})
+          </div>
+        `;
       }
     }
 
-    function renderPosts() {
-      const container = document.getElementById('postsList');
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      if (!container) return;
+
       if (!state.posts.length) {
-        container.innerHTML = `<div class="card meta">No field notes match your filter yet.</div>`;
+        container.innerHTML = `
+          <div class="card" style="text-align: center; color: var(--muted);">
+            ဤ Category တွင် Post မရှိသေးပါ။
+          </div>
+        `;
         return;
       }
 
-      container.innerHTML = state.posts.map((p) => {
+      const canAccessPro = isProMember();
+
+      container.innerHTML = state.posts.map(p => {
+        const isProThread = Boolean(p.pro_only || p.proOnly);
+        const locked = isProThread && !canAccessPro;
         const isOpen = state.openComments.has(p.id);
-        const canDelete = state.user && (state.user.id === p.author_id || state.user.role === 'admin');
+        const voteCount = Number(p.vote_count ?? p.helpful ?? 0);
+        const commentCount = Number(p.comment_count ?? (Array.isArray(p.comments) ? p.comments.length : 0));
+        const voted = Boolean(p.voted_by_me ?? p.voted);
+        const authorLabel = escapeHtml(p.author_name || p.author || 'Guild Member');
+        const dateLabel = p.created_at ? escapeHtml(new Date(p.created_at).toLocaleDateString()) : escapeHtml(p.time || '');
+
         return `
           <article class="card" id="post-${escapeHtml(p.id)}">
-            <div class="space-between" style="margin-bottom: 8px;">
-              <div class="row">
-                <span class="badge">${escapeHtml(p.category || 'General')}</span>
-                <span class="meta">${escapeHtml(p.author_name || 'Member')} · ${escapeHtml(p.author_role || '')}</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="pill pill-gold">${escapeHtml(p.category || 'General')}</span>
+                ${isProThread ? `<span class="pill pill-free">PRO THREAD</span>` : ``}
               </div>
-              <span class="meta">${new Date(p.created_at).toLocaleDateString()}</span>
+              <span style="font-size:12px; color:var(--muted);">${authorLabel}${dateLabel ? ` • ${dateLabel}` : ''}</span>
             </div>
-            <h3 style="font-size: 1.45rem; margin-bottom: 6px;">${escapeHtml(p.title)}</h3>
-            <p style="color: var(--text-secondary); white-space: pre-line; margin-bottom: 14px;">${escapeHtml(p.content)}</p>
-            <div class="space-between">
-              <div class="row">
-                <button class="btn btn-sm ${p.voted_by_me ? 'btn-accent' : ''}" onclick="toggleVote('${escapeHtml(p.id)}')">
-                  ▲ Upvote (${p.vote_count ?? 0})
+
+            <h4 style="margin:10px 0 6px; font-size:17px;">${escapeHtml(p.title)}</h4>
+            <p class="${locked ? 'blur-lock' : ''}" style="font-size:14px; color:var(--muted); white-space: pre-line;">${escapeHtml(p.content ?? p.body ?? '')}</p>
+
+            ${locked ? `
+              <div class="lock-banner">
+                <span style="font-size:13px;">🔒 ဤ Pro Thread ကို Founding / Admin Member များသာ ဖတ်ရှုနိုင်ပါသည်။</span>
+                <button class="btn btn-gold btn-sm" onclick="openInviteModal('login')">Founding Sign In</button>
+              </div>
+            ` : `
+              <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <button class="btn ${voted ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="toggleHelpful('${escapeHtml(p.id)}')">
+                  ▲ Helpful (${voteCount})
                 </button>
-                <button class="btn btn-sm" onclick="toggleComments('${escapeHtml(p.id)}')">
-                  💬 Comments (${p.comment_count ?? 0})
+                <button class="btn btn-outline btn-sm" onclick="toggleComments('${escapeHtml(p.id)}')">
+                  💬 Comments (${commentCount})
                 </button>
               </div>
-              ${canDelete ? `<button class="btn btn-sm" onclick="deletePost('${escapeHtml(p.id)}')">Delete</button>` : ''}
-            </div>
-            <div class="comments-box" id="comments-${escapeHtml(p.id)}" style="display: ${isOpen ? 'block' : 'none'};"></div>
+
+              <div class="comment-box" id="comments-box-${escapeHtml(p.id)}" style="display: ${isOpen ? 'block' : 'none'};"></div>
+            `}
           </article>
         `;
       }).join('');
 
-      state.openComments.forEach((postId) => fetchAndRenderComments(postId));
+      state.openComments.forEach(postId => {
+        if (document.getElementById(`comments-box-${postId}`)) {
+          fetchCommentsForPost(postId);
+        }
+      });
     }
 
-    async function handleCreatePost(e) {
-      e.preventDefault();
+    async function publishPost() {
       if (!state.user) {
-        showToast('Please sign in first to publish a post.');
-        openAuthModal('login');
+        showToast('Post တင်ရန် Sign In ဝင်ရောက်ပါ။');
+        openInviteModal('login');
         return;
       }
+
+      const title = document.getElementById('postTitle').value.trim();
+      const content = document.getElementById('postBody').value.trim();
+      const category = document.getElementById('postCategory').value;
+      const proOnly = document.getElementById('postVisibility').value === 'pro';
+
+      if (!title || !content) {
+        return showToast('ခေါင်းစဉ်နှင့် အကြောင်းအရာ ဖြည့်သွင်းပေးပါ။');
+      }
+
       try {
-        await apiFetch('/api/posts', {
+        await apiRequest('/api/posts', {
           method: 'POST',
-          body: JSON.stringify({
-            title: document.getElementById('postTitle').value.trim(),
-            category: document.getElementById('postCategory').value,
-            content: document.getElementById('postContent').value.trim(),
-          }),
+          body: JSON.stringify({ title, content, category, pro_only: proOnly })
         });
-        document.getElementById('createPostForm').reset();
-        showToast('Field note published');
-        loadPosts();
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postBody').value = '';
+        await loadPostsFromApi();
+        showToast('✓ Post အသစ်ကို Database ထဲ သိမ်းဆည်းပြီး တင်ပြီးပါပြီ။');
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    async function toggleVote(postId) {
+    async function toggleHelpful(postId) {
       if (!state.user) {
-        showToast('Sign in to upvote posts.');
-        openAuthModal('login');
+        showToast('Helpful vote ပေးရန် Sign In ဝင်ရောက်ပါ။');
+        openInviteModal('login');
         return;
       }
       try {
-        await apiFetch(`/api/posts/${encodeURIComponent(postId)}/vote`, { method: 'POST' });
-        loadPosts();
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    async function deletePost(postId) {
-      try {
-        await apiFetch(`/api/posts/${encodeURIComponent(postId)}`, { method: 'DELETE' });
-        state.openComments.delete(postId);
-        showToast('Post deleted');
-        loadPosts();
+        await apiRequest(`/api/posts/${encodeURIComponent(postId)}/vote`, { method: 'POST' });
+        await loadPostsFromApi();
       } catch (err) {
         showToast(err.message);
       }
     }
 
     function toggleComments(postId) {
-      const box = document.getElementById(`comments-${postId}`);
       if (state.openComments.has(postId)) {
         state.openComments.delete(postId);
-        if (box) box.style.display = 'none';
       } else {
         state.openComments.add(postId);
-        if (box) box.style.display = 'block';
-        fetchAndRenderComments(postId);
       }
+      saveOpenComments();
+      renderFeed();
     }
 
-    async function fetchAndRenderComments(postId) {
-      const box = document.getElementById(`comments-${postId}`);
+    async function fetchCommentsForPost(postId) {
+      const box = document.getElementById(`comments-box-${postId}`);
       if (!box) return;
-      box.innerHTML = `<div class="meta">Loading comments...</div>`;
+      box.innerHTML = `<div style="font-size:12px; color:var(--muted);">Loading comments...</div>`;
+
       try {
-        const data = await apiFetch(`/api/posts/${encodeURIComponent(postId)}`);
-        const comments = data.post?.comments || [];
+        const data = await apiRequest(`/api/posts/${encodeURIComponent(postId)}`);
+        const comments = Array.isArray(data.post?.comments) ? data.post.comments : [];
+
         box.innerHTML = `
-          <div class="stack" style="gap: 8px; margin-bottom: 10px;">
-            ${comments.length
-              ? comments.map((c) => `
-                  <div class="comment-item">
-                    <div class="meta" style="margin-bottom: 3px;"><strong>${escapeHtml(c.author_name || 'Member')}</strong> · ${new Date(c.created_at).toLocaleDateString()}</div>
-                    <div>${escapeHtml(c.content)}</div>
-                  </div>
-                `).join('')
-              : `<div class="meta">No comments yet.</div>`
-            }
-          </div>
-          <form onsubmit="handleAddComment(event, '${escapeHtml(postId)}')" class="row">
-            <input id="cmt-input-${escapeHtml(postId)}" placeholder="Add a comment..." required style="flex: 1;" />
-            <button type="submit" class="btn btn-sm btn-primary">Reply</button>
-          </form>
+          ${comments.length ? comments.map(c => `
+            <div class="comment-item">
+              <strong>${escapeHtml(c.author_name || c.author || 'Member')}:</strong>
+              <span style="color:var(--muted);">${escapeHtml(c.content ?? c.text ?? '')}</span>
+            </div>
+          `).join('') : `<div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Comment မရှိသေးပါ။</div>`}
+
+          ${state.user ? `
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <input type="text" id="replyInput-${escapeHtml(postId)}" placeholder="အကြံပြုချက် သို့မဟုတ် မေးခွန်းရေးပါ..." style="margin-top:0;" />
+              <button class="btn btn-primary btn-sm" onclick="addComment('${escapeHtml(postId)}')">ပို့မည်</button>
+            </div>
+          ` : `
+            <div style="font-size:12px; color:var(--muted); margin-top:6px;">
+              Comment ရေးရန် Member Sign In ဝင်ရောက်ပါ။
+            </div>
+          `}
         `;
       } catch (err) {
-        box.innerHTML = `<div class="meta">${escapeHtml(err.message)}</div>`;
+        box.innerHTML = `<div style="font-size:12px; color:var(--muted);">${escapeHtml(err.message)}</div>`;
       }
     }
 
-    async function handleAddComment(e, postId) {
-      e.preventDefault();
+    async function addComment(postId) {
       if (!state.user) {
-        showToast('Sign in to post a comment.');
-        openAuthModal('login');
+        showToast('Comment ရေးရန် Sign In ဝင်ရောက်ပါ။');
+        openInviteModal('login');
         return;
       }
-      const input = document.getElementById(`cmt-input-${postId}`);
+      const input = document.getElementById(`replyInput-${postId}`);
       const content = input ? input.value.trim() : '';
       if (!content) return;
+
       try {
-        await apiFetch(`/api/posts/${encodeURIComponent(postId)}/comments`, {
+        await apiRequest(`/api/posts/${encodeURIComponent(postId)}/comments`, {
           method: 'POST',
-          body: JSON.stringify({ content }),
+          body: JSON.stringify({ content })
         });
         if (input) input.value = '';
-        fetchAndRenderComments(postId);
-        loadPosts();
+        state.openComments.add(postId);
+        saveOpenComments();
+        await fetchCommentsForPost(postId);
+        await loadPostsFromApi();
+        showToast('Comment ကို သိမ်းဆည်းပြီးပါပြီ။');
       } catch (err) {
         showToast(err.message);
       }
     }
 
-    // ==========================================
-    // SUPPLIERS
-    // ==========================================
-    async function loadSuppliers() {
-      const q = encodeURIComponent(document.getElementById('supSearch').value.trim());
-      const trade = encodeURIComponent(document.getElementById('supTradeFilter').value);
+    async function loadSuppliersFromApi() {
       try {
-        const data = await apiFetch(`/api/suppliers?q=${q}&trade=${trade}`);
-        state.suppliers = data.suppliers || [];
-        document.getElementById('statSuppliers').textContent = state.suppliers.length;
-        const el = document.getElementById('suppliersList');
-        if (!state.suppliers.length) {
-          el.innerHTML = `<div class="card meta">No suppliers found.</div>`;
-          return;
-        }
-        el.innerHTML = state.suppliers.map((s) => `
-          <div class="card">
-            <div class="space-between" style="margin-bottom: 6px;">
-              <span class="badge">${escapeHtml(s.trade)}</span>
-              <span class="pill">★ ${Number(s.rating || 4.5).toFixed(1)}</span>
-            </div>
-            <h3 style="font-size: 1.4rem;">${escapeHtml(s.name)}</h3>
-            <div class="meta" style="margin-bottom: 8px;">${escapeHtml(s.township)} ${s.contact_info ? `· ${escapeHtml(s.contact_info)}` : ''}</div>
-            <p style="color: var(--text-secondary); font-size: 0.92rem;">${escapeHtml(s.notes || '')}</p>
-            <div class="meta" style="margin-top: 10px;">Verified by ${escapeHtml(s.verified_by || 'Club')}</div>
+        const data = await apiRequest('/api/suppliers');
+        state.suppliers = Array.isArray(data.suppliers) ? data.suppliers : [];
+        renderSuppliers();
+      } catch (err) {
+        document.getElementById('supplierContainer').innerHTML = `
+          <div class="card" style="grid-column: 1 / -1; color: var(--muted);">
+            Supplier စာရင်း မခေါ်ယူနိုင်သေးပါ (${escapeHtml(err.message)})
           </div>
-        `).join('');
-      } catch (err) {
-        document.getElementById('suppliersList').innerHTML = `<div class="card meta">${escapeHtml(err.message)}</div>`;
+        `;
       }
     }
 
-    async function handleAddSupplier(e) {
-      e.preventDefault();
-      try {
-        await apiFetch('/api/suppliers', {
-          method: 'POST',
-          body: JSON.stringify({
-            name: document.getElementById('supName').value.trim(),
-            trade: document.getElementById('supTrade').value,
-            township: document.getElementById('supTownship').value.trim(),
-            contact_info: document.getElementById('supContact').value.trim(),
-            rating: Number(document.getElementById('supRating').value),
-            notes: document.getElementById('supNotes').value.trim(),
-          }),
-        });
-        e.target.reset();
-        showToast('Supplier added');
-        loadSuppliers();
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
+    function renderSuppliers() {
+      const container = document.getElementById('supplierContainer');
+      if (!container) return;
 
-    // ==========================================
-    // RESOURCES
-    // ==========================================
-    async function loadResources() {
-      const q = encodeURIComponent(document.getElementById('resSearch').value.trim());
-      try {
-        const data = await apiFetch(`/api/resources?q=${q}`);
-        state.resources = data.resources || [];
-        document.getElementById('statResources').textContent = state.resources.length;
-        const el = document.getElementById('resourcesList');
-        if (!state.resources.length) {
-          el.innerHTML = `<div class="card meta">No resources available yet.</div>`;
-          return;
-        }
-        el.innerHTML = state.resources.map((r) => `
-          <div class="card">
-            <div class="space-between" style="margin-bottom: 6px;">
-              <span class="badge">${escapeHtml(r.category || 'Guide')}</span>
-              <span class="meta">${escapeHtml(r.created_by || 'Member')}</span>
-            </div>
-            <h3 style="font-size: 1.4rem; margin-bottom: 6px;">${escapeHtml(r.title)}</h3>
-            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 10px;">${escapeHtml(r.summary)}</p>
-            ${r.url ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Open Reference ↗</a>` : ''}
+      const canViewContact = isProMember();
+      const q = (document.getElementById('supplierSearchInput')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('supplierCategorySelect')?.value || 'All';
+
+      const filtered = state.suppliers.filter(s => {
+        const categoryText = String(s.category || s.trade || '');
+        const areaText = String(s.area || s.township || '');
+        const noteText = String(s.note || s.notes || '');
+        const nameText = String(s.name || '');
+
+        const matchCat = cat === 'All' || categoryText.toLowerCase() === cat.toLowerCase();
+        const matchText = !q ||
+          nameText.toLowerCase().includes(q) ||
+          categoryText.toLowerCase().includes(q) ||
+          areaText.toLowerCase().includes(q) ||
+          noteText.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--muted);">
+            ရှာဖွေမှုနှင့် ကိုက်ညီသော Supplier မတွေ့ရှိပါ။
           </div>
-        `).join('');
-      } catch (err) {
-        document.getElementById('resourcesList').innerHTML = `<div class="card meta">${escapeHtml(err.message)}</div>`;
-      }
-    }
-
-    async function handleAddResource(e) {
-      e.preventDefault();
-      try {
-        await apiFetch('/api/resources', {
-          method: 'POST',
-          body: JSON.stringify({
-            title: document.getElementById('resTitle').value.trim(),
-            category: document.getElementById('resCategory').value,
-            url: document.getElementById('resUrl').value.trim(),
-            summary: document.getElementById('resSummary').value.trim(),
-          }),
-        });
-        e.target.reset();
-        showToast('Resource saved');
-        loadResources();
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    // ==========================================
-    // APPLICATIONS
-    // ==========================================
-    async function handleSubmitApplication(e) {
-      e.preventDefault();
-      try {
-        await apiFetch('/api/applications', {
-          method: 'POST',
-          body: JSON.stringify({
-            full_name: document.getElementById('appName').value.trim(),
-            email: document.getElementById('appEmail').value.trim(),
-            phone: document.getElementById('appPhone').value.trim(),
-            specialty: document.getElementById('appSpecialty').value.trim(),
-            portfolio_url: document.getElementById('appPortfolio').value.trim(),
-            pitch: document.getElementById('appPitch').value.trim(),
-          }),
-        });
-        e.target.reset();
-        showToast('Application submitted');
-        loadApplications();
-      } catch (err) {
-        showToast(err.message);
-      }
-    }
-
-    async function loadApplications() {
-      const el = document.getElementById('applicationsList');
-      if (!state.user || !['founding', 'admin'].includes(state.user.role)) {
-        el.innerHTML = `<div class="meta">Sign in with a <strong>founding</strong> or <strong>admin</strong> account to review applications.</div>`;
+        `;
         return;
       }
-      el.innerHTML = `<div class="meta">Loading applications...</div>`;
+
+      container.innerHTML = filtered.map(s => {
+        const contactVal = s.viber || s.contact_info || 'Verified Contact';
+        return `
+          <article class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <span class="pill pill-gold">${escapeHtml(s.category || s.trade || 'Verified')}</span>
+              <span style="font-size:12px; color:var(--muted);">${escapeHtml(s.area || s.township || '')}</span>
+            </div>
+
+            <h4 style="margin:10px 0 6px; font-size:17px;">${escapeHtml(s.name)}</h4>
+            <p style="font-size:13px; color:var(--muted);">${escapeHtml(s.note || s.notes || '')}</p>
+
+            <div class="supplier-meta">
+              ${s.moq ? `
+                <div class="meta-row">
+                  <span style="color:var(--muted);">MOQ</span>
+                  <strong>${escapeHtml(s.moq)}</strong>
+                </div>
+              ` : ``}
+              ${s.priceRange || s.price_range ? `
+                <div class="meta-row">
+                  <span style="color:var(--muted);">ခန့်မှန်းဈေးနှုန်း</span>
+                  <strong>${escapeHtml(s.priceRange || s.price_range)}</strong>
+                </div>
+              ` : ``}
+              ${s.rating ? `
+                <div class="meta-row">
+                  <span style="color:var(--muted);">Rating</span>
+                  <strong>★ ${Number(s.rating).toFixed(1)}</strong>
+                </div>
+              ` : ``}
+              <div class="meta-row">
+                <span style="color:var(--muted);">Viber / Phone</span>
+                ${canViewContact ? `
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <strong>${escapeHtml(contactVal)}</strong>
+                    <button class="btn btn-outline btn-sm" onclick="copySupplierViber('${escapeHtml(contactVal)}', '${escapeHtml(s.name)}')">Copy Viber</button>
+                  </div>
+                ` : `
+                  <span class="blur-lock" style="font-weight:700;">09-xxx-xxx-xxx</span>
+                `}
+              </div>
+            </div>
+
+            ${!canViewContact ? `
+              <div class="lock-banner">
+                <span style="font-size:12px;">🔒 Viber / Contact ကြည့်ရန် Founding / Admin Sign In လိုအပ်ပါသည်။</span>
+                <button class="btn btn-gold btn-sm" onclick="openInviteModal('login')">Sign In</button>
+              </div>
+            ` : ``}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copySupplierViber(viber, name) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(viber).then(() => {
+          showToast(`✓ ${name} (${viber}) ကို Copy ကူးပြီးပါပြီ။`);
+        }).catch(() => {
+          showToast(`Viber: ${viber} (${name})`);
+        });
+      } else {
+        showToast(`Viber: ${viber} (${name})`);
+      }
+    }
+
+    async function loadResourcesFromApi() {
+      const container = document.getElementById('resourcesContainer');
+      if (!container) return;
       try {
-        const data = await apiFetch('/api/applications');
-        const apps = data.applications || [];
-        if (!apps.length) {
-          el.innerHTML = `<div class="meta">No applications submitted yet.</div>`;
+        const data = await apiRequest('/api/resources');
+        state.resources = Array.isArray(data.resources) ? data.resources : [];
+        if (!state.resources.length) {
+          container.innerHTML = `<div style="font-size:13px; color:var(--muted);">Resource များ မရှိသေးပါ။</div>`;
           return;
         }
-        const isAdmin = state.user.role === 'admin';
-        el.innerHTML = apps.map((a) => `
-          <div class="card" style="padding: 16px;">
-            <div class="space-between" style="margin-bottom: 6px;">
-              <strong>${escapeHtml(a.full_name)}</strong>
-              <span class="badge badge-${escapeHtml(a.status)}">${escapeHtml(a.status)}</span>
-            </div>
-            <div class="meta" style="margin-bottom: 8px;">${escapeHtml(a.email)} ${a.specialty ? `· ${escapeHtml(a.specialty)}` : ''}</div>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;">${escapeHtml(a.pitch)}</p>
-            ${isAdmin ? `
-              <div class="row">
-                <button class="btn btn-sm btn-primary" onclick="updateAppStatus('${escapeHtml(a.id)}', 'approved')">Approve</button>
-                <button class="btn btn-sm" onclick="updateAppStatus('${escapeHtml(a.id)}', 'rejected')">Reject</button>
-              </div>
-            ` : ''}
+        container.innerHTML = state.resources.map(r => `
+          <div style="background: var(--elevated); border: 1px solid var(--border); border-radius: 10px; padding: 14px;">
+            <span class="pill pill-gold">${escapeHtml(r.category || 'Guide')}</span>
+            <h5 style="margin: 8px 0 4px; font-size: 15px;">${escapeHtml(r.title)}</h5>
+            <p style="font-size: 13px; color: var(--muted);">${escapeHtml(r.summary || '')}</p>
+            ${r.url ? `<div style="margin-top: 8px;"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open Link ↗</a></div>` : ''}
           </div>
         `).join('');
       } catch (err) {
-        el.innerHTML = `<div class="meta">${escapeHtml(err.message)}</div>`;
+        container.innerHTML = `<div style="font-size:13px; color:var(--muted);">${escapeHtml(err.message)}</div>`;
       }
     }
 
-    async function updateAppStatus(id, status) {
+    // 3 BUSINESS CALCULATORS
+    function formatMMK(num) {
+      const safe = Number.isFinite(num) ? Math.round(num) : 0;
+      return safe.toLocaleString('en-US') + ' MMK';
+    }
+
+    function calcBreakEven() {
+      const el = document.getElementById('beResult');
+      if (!el) return;
+      const price = Math.max(0, parseFloat(document.getElementById('bePrice').value) || 0);
+      const varCost = Math.max(0, parseFloat(document.getElementById('beVarCost').value) || 0);
+      const fixedCost = Math.max(0, parseFloat(document.getElementById('beFixedCost').value) || 0);
+      const unitProfit = price - varCost;
+      const marginPct = price > 0 ? (unitProfit / price) * 100 : 0;
+
+      if (unitProfit <= 0) {
+        el.innerHTML = `
+          <div class="calc-row">
+            <span>Unit Contribution</span>
+            <strong style="color:#c0392b;">${formatMMK(unitProfit)}</strong>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:8px;">
+            ⚠️ ရောင်းဈေးသည် တစ်ယူနစ်ကုန်ကျစရိတ်ထက် နည်းနေသောကြောင့် ဈေးနှုန်း သို့မဟုတ် ကုန်ကျစရိတ်ကို ညှိပါ။
+          </p>
+        `;
+        return;
+      }
+
+      const beUnits = Math.ceil(fixedCost / unitProfit);
+      const beRevenue = beUnits * price;
+      el.innerHTML = `
+        <div class="calc-row">
+          <span>တစ်ယူနစ် အမြတ် (Contribution)</span>
+          <strong>${formatMMK(unitProfit)} (${marginPct.toFixed(1)}%)</strong>
+        </div>
+        <div class="calc-row">
+          <span>Break-Even Units / လ</span>
+          <span class="calc-highlight">${beUnits.toLocaleString('en-US')} units</span>
+        </div>
+        <div class="calc-row">
+          <span>Break-Even Revenue / လ</span>
+          <strong>${formatMMK(beRevenue)}</strong>
+        </div>
+      `;
+    }
+
+    function calcPayback() {
+      const el = document.getElementById('pbResult');
+      if (!el) return;
+      const capital = Math.max(0, parseFloat(document.getElementById('pbCapital').value) || 0);
+      const revenue = Math.max(0, parseFloat(document.getElementById('pbRevenue').value) || 0);
+      const opCost = Math.max(0, parseFloat(document.getElementById('pbOpCost').value) || 0);
+      const netMonthly = revenue - opCost;
+
+      if (netMonthly <= 0) {
+        el.innerHTML = `
+          <div class="calc-row">
+            <span>လစဉ် အသားတင်အမြတ် (Net)</span>
+            <strong style="color:#c0392b;">${formatMMK(netMonthly)}</strong>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:8px;">
+            ⚠️ လစဉ်ဝင်ငွေသည် လည်ပတ်စရိတ်ထက် နည်းနေသောကြောင့် Payback မတွက်နိုင်သေးပါ။
+          </p>
+        `;
+        return;
+      }
+
+      const months = capital > 0 ? (capital / netMonthly) : 0;
+      el.innerHTML = `
+        <div class="calc-row">
+          <span>လစဉ် အသားတင်အမြတ် (Net)</span>
+          <strong>${formatMMK(netMonthly)} / mo</strong>
+        </div>
+        <div class="calc-row">
+          <span>အရင်းကြေကာလ (Payback)</span>
+          <span class="calc-highlight">${months.toFixed(1)} Months</span>
+        </div>
+      `;
+    }
+
+    function calcPromoBundle() {
+      const el = document.getElementById('prResult');
+      if (!el) return;
+      const regPrice = Math.max(0, parseFloat(document.getElementById('prRegPrice').value) || 0);
+      const discountPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('prDiscount').value) || 0));
+      const bundlePrice = Math.max(0, parseFloat(document.getElementById('prBundlePrice').value) || 0);
+      const bundleCost = Math.max(0, parseFloat(document.getElementById('prBundleCost').value) || 0);
+
+      const promoPrice = regPrice * (1 - discountPct / 100);
+      const bundleProfit = bundlePrice - bundleCost;
+      const bundleMargin = bundlePrice > 0 ? (bundleProfit / bundlePrice) * 100 : 0;
+
+      el.innerHTML = `
+        <div class="calc-row">
+          <span>Promo Price (${discountPct}% off)</span>
+          <strong>${formatMMK(promoPrice)}</strong>
+        </div>
+        <div class="calc-row">
+          <span>Bundle Net Profit</span>
+          <span class="calc-highlight">${formatMMK(bundleProfit)}</span>
+        </div>
+        <div class="calc-row">
+          <span>Bundle Margin</span>
+          <strong>${bundleMargin.toFixed(1)}%</strong>
+        </div>
+      `;
+    }
+
+    function runAllCalculators() {
+      calcBreakEven();
+      calcPayback();
+      calcPromoBundle();
+    }
+
+    async function submitApplication(e) {
+      e.preventDefault();
+      const full_name = document.getElementById('appName').value.trim();
+      const email = document.getElementById('appEmail').value.trim();
+      const phone = document.getElementById('appPhone').value.trim();
+      const specialty = document.getElementById('appSpecialty').value.trim();
+      const pitch = document.getElementById('appPitch').value.trim();
+
+      let refId = 'BCM-APP-' + Math.floor(1000 + Math.random() * 9000);
       try {
-        await apiFetch(`/api/applications/${encodeURIComponent(id)}`, {
-          method: 'PATCH',
-          body: JSON.stringify({ status }),
+        const res = await apiRequest('/api/applications', {
+          method: 'POST',
+          body: JSON.stringify({ full_name, email, phone, specialty, pitch })
         });
-        showToast(`Application marked ${status}`);
-        loadApplications();
+        if (res.application?.id) refId = res.application.id;
       } catch (err) {
         showToast(err.message);
       }
+
+      document.getElementById('appReceipt').style.display = 'block';
+      document.getElementById('receiptText').innerHTML =
+        `<strong>${escapeHtml(full_name)}</strong> (${escapeHtml(phone)}) အတွက် Reference ID: <strong>${escapeHtml(refId)}</strong> ဖြင့် မှတ်တမ်းတင်ပြီးပါပြီ။`;
+      e.target.reset();
     }
 
-    // Init
-    calcSheet();
-    calcSolar();
-    calcBudget();
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    // Initialize
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+    applyTheme(savedTheme === 'dark');
+    runAllCalculators();
     checkSession().then(() => {
-      loadPosts();
-      loadSuppliers();
-      loadResources();
+      loadPostsFromApi();
+      loadSuppliersFromApi();
+      loadResourcesFromApi();
     });
   </script>
 </body>
