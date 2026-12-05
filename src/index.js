@@ -604,18 +604,18 @@ app.post('/api/admin/invites', async (c) => {
 
     const body = await c.req.json();
     const role = normalizeText(body.role).toLowerCase() || 'associate';
-    if (!['founding', 'associate', 'admin'].includes(role)) {
-      return jsonError(c, 'Role must be founding, associate, or admin.', 400);
+    if (!['founding', 'associate', 'admin', 'member'].includes(role)) {
+      return jsonError(c, 'Role must be founding, associate, admin, or member.', 400);
     }
 
-    const prefixMap = { founding: 'FND', associate: 'ASC', admin: 'ADM' };
+    const prefixMap = { founding: 'FND', associate: 'ASC', admin: 'ADM', member: 'MEM' };
     const randomSuffix = Array.from(crypto.getRandomValues(new Uint8Array(3)))
       .map((b) => b.toString(36).toUpperCase().padStart(2, '0'))
       .join('')
       .slice(0, 4);
 
     const customCode = normalizeText(body.code).toUpperCase();
-    const code = customCode || `BCM-${prefixMap[role]}-${randomSuffix}`;
+    const code = customCode || `BCM-${prefixMap[role] || 'MEM'}-${randomSuffix}`;
     const label =
       normalizeText(body.label) ||
       (role === 'admin'
@@ -642,21 +642,20 @@ app.post('/api/admin/invites', async (c) => {
       return jsonError(c, 'This invite code already exists.', 409);
     }
 
-    const inviteId = String(createId('inv'));
     const createdAt = new Date().toISOString();
+    const createdByStr = normalizeIdString(adminUser.user_id);
 
     await c.env.DB.prepare(
-      `INSERT INTO invite_codes (id, code, role, label, max_uses, used_count, is_active, expires_at, created_by, created_at)
-       VALUES (?, ?, ?, ?, ?, 0, 1, ?, ?, ?)`
+      `INSERT INTO invite_codes (code, role, label, max_uses, used_count, is_active, expires_at, created_by, created_at)
+       VALUES (?, ?, ?, ?, 0, 1, ?, ?, ?)`
     )
-      .bind(inviteId, code, role, label, maxUses, expiresAt, normalizeIdString(adminUser.user_id), createdAt)
+      .bind(code, role, label, maxUses, expiresAt, createdByStr, createdAt)
       .run();
 
     return c.json(
       {
         ok: true,
         invite: {
-          id: inviteId,
           code,
           role,
           label,
@@ -664,7 +663,7 @@ app.post('/api/admin/invites', async (c) => {
           used_count: 0,
           is_active: true,
           expires_at: expiresAt,
-          created_by: normalizeIdString(adminUser.user_id),
+          created_by: createdByStr,
           created_at: createdAt,
         },
       },
@@ -1049,6 +1048,7 @@ app.post('/api/posts/:id/comments', async (c) => {
     return jsonError(c, err.message || 'Failed to add comment.', 500);
   }
 });
+
 app.get('/api/posts/:id/comments', async (c) => {
   try {
     const postId = normalizeIdString(c.req.param('id'));
@@ -1061,7 +1061,6 @@ app.get('/api/posts/:id/comments', async (c) => {
          u.role AS author_role,
          COALESCE(u.is_verified, 0) AS author_verified,
          cm.content,
-         cm.body,
          cm.created_at
        FROM comments cm
        LEFT JOIN users u ON CAST(u.id AS TEXT) = CAST(cm.author_id AS TEXT)
@@ -1076,6 +1075,7 @@ app.get('/api/posts/:id/comments', async (c) => {
     return jsonError(c, err.message || 'Failed to load comments.', 500);
   }
 });
+
 // ==========================================
 // VERIFIED SUPPLIERS ENDPOINTS
 // ==========================================
