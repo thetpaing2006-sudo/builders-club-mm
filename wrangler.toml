@@ -10,4 +10,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "builders-club-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "887dd7e4-b013-4f3f-ad9f-b90d2d7c47d4"
