@@ -1049,7 +1049,33 @@ app.post('/api/posts/:id/comments', async (c) => {
     return jsonError(c, err.message || 'Failed to add comment.', 500);
   }
 });
+app.get('/api/posts/:id/comments', async (c) => {
+  try {
+    const postId = normalizeIdString(c.req.param('id'));
+    const { results } = await c.env.DB.prepare(
+      `SELECT
+         cm.id,
+         cm.post_id,
+         CAST(cm.author_id AS TEXT) AS author_id,
+         u.name AS author_name,
+         u.role AS author_role,
+         COALESCE(u.is_verified, 0) AS author_verified,
+         cm.content,
+         cm.body,
+         cm.created_at
+       FROM comments cm
+       LEFT JOIN users u ON CAST(u.id AS TEXT) = CAST(cm.author_id AS TEXT)
+       WHERE cm.post_id = ?
+       ORDER BY cm.created_at ASC`
+    )
+      .bind(postId)
+      .all();
 
+    return c.json({ ok: true, comments: results || [] });
+  } catch (err) {
+    return jsonError(c, err.message || 'Failed to load comments.', 500);
+  }
+});
 // ==========================================
 // VERIFIED SUPPLIERS ENDPOINTS
 // ==========================================
