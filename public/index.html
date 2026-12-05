@@ -209,6 +209,20 @@
       padding: 20px;
     }
 
+    /* Announcement Banner */
+    .announcement-bar {
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+      color: var(--text);
+      border-radius: 14px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     /* Session Strip */
     .session-strip {
       background: var(--surface);
@@ -248,6 +262,11 @@
     .pill-muted {
       background: var(--surface-2);
       color: var(--muted);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
     }
 
     /* Main Grid */
@@ -525,6 +544,66 @@
       color: var(--accent);
     }
 
+    /* Admin Table & List */
+    .admin-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-section-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.admin-table th,
+    table.admin-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.admin-table th {
+      background: var(--surface-2);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    table.admin-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .inline-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -612,8 +691,8 @@
       <div class="brand" onclick="handleBrandClick()">
         <div class="brand-mark">B</div>
         <div>
-          <div class="brand-title" data-i18n="brandTitle">BUILDERS CLUB MM</div>
-          <div class="brand-sub" data-i18n="brandSub">ဖိတ်ကြားချက်ဖြင့်သာ ဝင်ရောက်နိုင်သော လုပ်ငန်းရှင်များအသင်း</div>
+          <div class="brand-title" id="siteBrandTitle" data-i18n="brandTitle">BUILDERS CLUB MM</div>
+          <div class="brand-sub" id="siteBrandSub" data-i18n="brandSub">ဖိတ်ကြားချက်ဖြင့်သာ ဝင်ရောက်နိုင်သော လုပ်ငန်းရှင်များအသင်း</div>
         </div>
       </div>
 
@@ -635,6 +714,12 @@
   </header>
 
   <main class="container">
+    <!-- Optional Announcement Banner from Site Settings -->
+    <div class="announcement-bar hidden" id="announcementBanner">
+      <span>📢</span>
+      <span id="announcementText"></span>
+    </div>
+
     <!-- Session Strip -->
     <section class="session-strip">
       <div class="session-left">
@@ -662,6 +747,10 @@
           <div class="meta-row">
             <span class="meta-label" data-i18n="accessRole">ဝင်ရောက်ခွင့်</span>
             <span class="meta-val" id="metaRole">Guest</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label" data-i18n="verifiedStatus">Verify အခြေအနေ</span>
+            <span class="meta-val" id="metaVerified">—</span>
           </div>
           <div class="meta-row">
             <span class="meta-label" data-i18n="buildStreak">Build Log အခြေအနေ</span>
@@ -697,6 +786,9 @@
           </button>
           <button type="button" class="tab-btn" data-tab="calculators" onclick="switchTab('calculators')" data-i18n="tabCalcs">
             တွက်ချက်မှုများ
+          </button>
+          <button type="button" class="tab-btn hidden" id="superAdminTabBtn" data-tab="admin" onclick="switchTab('admin')" data-i18n="tabAdmin">
+            Super Admin
           </button>
         </div>
 
@@ -798,6 +890,141 @@
               <button type="button" class="btn btn-primary btn-sm" onclick="calcPromo()" data-i18n="calculate">တွက်ချက်မည်</button>
               <div class="calc-result" id="prResult"></div>
             </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SUPER ADMIN PANEL (ADMIN ONLY) -->
+        <div id="tab-admin" class="hidden">
+          <div id="adminGlobalMsg"></div>
+
+          <!-- 1. Invite Code Generator -->
+          <div class="card">
+            <div class="admin-section-head">
+              <h3 data-i18n="adminInviteTitle">၁။ Invite Code ထုတ်ပေးခြင်းနှင့် စီမံခန့်ခွဲခြင်း</h3>
+              <button type="button" class="btn btn-sm" onclick="loadAdminInvites()" data-i18n="refreshBtn">ပြန်တင်ရန်</button>
+            </div>
+
+            <form onsubmit="handleCreateInvite(event)">
+              <div class="two-col">
+                <div class="field">
+                  <label data-i18n="inviteRoleLabel">အဖွဲ့ဝင် Role</label>
+                  <select id="invRole">
+                    <option value="associate">Associate Member (associate)</option>
+                    <option value="founding">Founding Member (founding)</option>
+                    <option value="admin">Club Admin (admin)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="inviteLabelField">Label / အမည်</label>
+                  <input type="text" id="invLabel" placeholder="e.g. Yangon Builder Batch 2" />
+                </div>
+                <div class="field">
+                  <label data-i18n="inviteCustomCode">Custom Code (ဗလာထားလျှင် အလိုအလျောက်ထုတ်မည်)</label>
+                  <input type="text" id="invCustomCode" placeholder="e.g. BCM-ASC-202" style="text-transform:uppercase;" />
+                </div>
+                <div class="field">
+                  <label data-i18n="inviteMaxUses">အသုံးပြုနိုင်မည့် အကြိမ်အရေအတွက် (Max Uses)</label>
+                  <input type="number" id="invMaxUses" value="1" min="1" max="1000" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="generateInviteBtn">+ Invite Code ထုတ်မည်</button>
+            </form>
+
+            <div id="adminInvitesMsg" style="margin-top:10px;"></div>
+            <div class="table-wrap" style="margin-top:12px;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colCode">Code</th>
+                    <th data-i18n="colRole">Role</th>
+                    <th data-i18n="colLabel">Label</th>
+                    <th data-i18n="colUsage">အသုံးပြုမှု</th>
+                    <th data-i18n="colAction">လုပ်ဆောင်ချက်</th>
+                  </tr>
+                </thead>
+                <tbody id="adminInvitesTableBody">
+                  <tr><td colspan="5" class="empty-state" data-i18n="loadingText">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. Account Verification -->
+          <div class="card">
+            <div class="admin-section-head">
+              <h3 data-i18n="adminUsersTitle">၂။ အကောင့်များ စစ်ဆေးအတည်ပြုခြင်း (Account Verification)</h3>
+              <div class="topbar-actions">
+                <input
+                  type="text"
+                  id="adminUserSearch"
+                  placeholder="Search name / email / id..."
+                  oninput="renderAdminUsers()"
+                  style="padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:12.5px;"
+                />
+                <button type="button" class="btn btn-sm" onclick="loadAdminUsers()" data-i18n="refreshBtn">ပြန်တင်ရန်</button>
+              </div>
+            </div>
+
+            <div id="adminUsersMsg"></div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colUser">အသုံးပြုသူ</th>
+                    <th data-i18n="colRole">Role</th>
+                    <th data-i18n="colVerified">Verify အခြေအနေ</th>
+                    <th data-i18n="colAction">လုပ်ဆောင်ချက်</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTableBody">
+                  <tr><td colspan="4" class="empty-state" data-i18n="loadingText">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Site UI Settings -->
+          <div class="card">
+            <div class="admin-section-head">
+              <h3 data-i18n="adminSettingsTitle">၃။ Site UI &amp; Portal Settings</h3>
+            </div>
+
+            <div id="adminSettingsMsg"></div>
+            <form onsubmit="handleSaveSiteSettings(event)">
+              <div class="two-col">
+                <div class="field">
+                  <label data-i18n="settingSiteName">Site Name</label>
+                  <input type="text" id="setSiteName" />
+                </div>
+                <div class="field">
+                  <label data-i18n="settingTagline">Tagline / Subtitle</label>
+                  <input type="text" id="setTagline" />
+                </div>
+                <div class="field">
+                  <label data-i18n="settingDefaultTheme">Default Theme</label>
+                  <select id="setDefaultTheme">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label data-i18n="settingDefaultLang">Default Language</label>
+                  <select id="setDefaultLang">
+                    <option value="mm">Myanmar (MM)</option>
+                    <option value="en">English (ENG)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="settingAnnouncement">Announcement Banner (ဗလာထားလျှင် ဖျောက်ထားမည်)</label>
+                <input type="text" id="setAnnouncement" placeholder="e.g. Hot-Seat session starts Sunday at 8:00 PM" />
+              </div>
+              <div class="inline-check">
+                <input type="checkbox" id="setMaintenanceMode" />
+                <label for="setMaintenanceMode" style="margin:0;" data-i18n="settingMaintenance">Maintenance Mode Notice</label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveSettingsBtn">Settings သိမ်းဆည်းမည်</button>
+            </form>
           </div>
         </div>
       </section>
@@ -926,6 +1153,9 @@
         guildMember: "Builders Club အသင်းဝင်",
         defaultFocus: "F&B၊ ထုတ်ကုန်နှင့် Build Log • ရန်ကုန်",
         accessRole: "ဝင်ရောက်ခွင့်",
+        verifiedStatus: "Verify အခြေအနေ",
+        verifiedYes: "Verified ✓",
+        verifiedNo: "Unverified",
         buildStreak: "Build Log အခြေအနေ",
         activeGuild: "ပုံမှန်လှုပ်ရှားမှုရှိ",
         nextHotSeat: "နောက် Hot-Seat",
@@ -938,6 +1168,7 @@
         tabSuppliers: "စစ်ဆေးပြီး Supplier များ",
         tabResources: "Resource Vault",
         tabCalcs: "တွက်ချက်မှုများ",
+        tabAdmin: "Super Admin",
         memberSignInRequired: "အသင်းဝင် အကောင့်ဝင်ရန် လိုအပ်ပါသည်",
         memberSignInDesc: "Community Feed ကို ကြည့်ရန်၊ ပို့စ်တင်ရန်၊ မဲပေးရန်နှင့် မှတ်ချက်ပေးရန် အကောင့်ဝင်ပါ။",
         signInJoin: "ဝင်ရန် / စာရင်းသွင်းရန်",
@@ -981,7 +1212,39 @@
         unitCost: "ထုတ်လုပ်/ဝယ်ယူကုန်ကျစရိတ် (ကျပ်)",
         calculate: "တွက်ချက်မည်",
         lightMode: "Light Mode",
-        darkMode: "Dark Mode"
+        darkMode: "Dark Mode",
+        adminInviteTitle: "၁။ Invite Code ထုတ်ပေးခြင်းနှင့် စီမံခန့်ခွဲခြင်း",
+        inviteRoleLabel: "အဖွဲ့ဝင် Role",
+        inviteLabelField: "Label / အမည်",
+        inviteCustomCode: "Custom Code (ဗလာထားလျှင် အလိုအလျောက်ထုတ်မည်)",
+        inviteMaxUses: "အသုံးပြုနိုင်မည့် အကြိမ်အရေအတွက် (Max Uses)",
+        generateInviteBtn: "+ Invite Code ထုတ်မည်",
+        colCode: "Code",
+        colRole: "Role",
+        colLabel: "Label",
+        colUsage: "အသုံးပြုမှု",
+        colAction: "လုပ်ဆောင်ချက်",
+        colUser: "အသုံးပြုသူ",
+        colVerified: "Verify အခြေအနေ",
+        adminUsersTitle: "၂။ အကောင့်များ စစ်ဆေးအတည်ပြုခြင်း (Account Verification)",
+        adminSettingsTitle: "၃။ Site UI & Portal Settings",
+        settingSiteName: "Site Name",
+        settingTagline: "Tagline / Subtitle",
+        settingDefaultTheme: "Default Theme",
+        settingDefaultLang: "Default Language",
+        settingAnnouncement: "Announcement Banner (ဗလာထားလျှင် ဖျောက်ထားမည်)",
+        settingMaintenance: "Maintenance Mode Notice",
+        saveSettingsBtn: "Settings သိမ်းဆည်းမည်",
+        refreshBtn: "ပြန်တင်ရန်",
+        loadingText: "Loading...",
+        copyBtn: "Copy",
+        copiedText: "Copied!",
+        verifyBtn: "Verify လုပ်မည်",
+        unverifyBtn: "Unverify လုပ်မည်",
+        inviteCreatedOk: "Invite code အသစ် ထုတ်ပြီးပါပြီ။",
+        userVerifyOk: "Account verification status ပြောင်းလဲပြီးပါပြီ။",
+        settingsSavedOk: "Site settings များကို သိမ်းဆည်းပြီးပါပြီ။",
+        adminForbidden: "Super Admin tab ကို Admin အကောင့်ဖြင့်သာ ဝင်ရောက်နိုင်ပါသည်။"
       },
       en: {
         brandTitle: "BUILDERS CLUB MM",
@@ -1001,6 +1264,9 @@
         guildMember: "Founders' Guild Member",
         defaultFocus: "Artisanal F&B & Build Log • Yangon",
         accessRole: "Access Role",
+        verifiedStatus: "Verification",
+        verifiedYes: "Verified ✓",
+        verifiedNo: "Unverified",
         buildStreak: "Build Log Streak",
         activeGuild: "Active Guild",
         nextHotSeat: "Next Hot-Seat",
@@ -1013,6 +1279,7 @@
         tabSuppliers: "Verified Suppliers",
         tabResources: "Resource Vault",
         tabCalcs: "Calculators",
+        tabAdmin: "Super Admin",
         memberSignInRequired: "Member Sign-In Required",
         memberSignInDesc: "Sign in to view Community Feed and member notes, and to post, vote, and comment.",
         signInJoin: "Sign In / Join",
@@ -1056,7 +1323,39 @@
         unitCost: "Unit Cost (MMK)",
         calculate: "Calculate",
         lightMode: "Light Mode",
-        darkMode: "Dark Mode"
+        darkMode: "Dark Mode",
+        adminInviteTitle: "1. Invite Code Generator & Management",
+        inviteRoleLabel: "Member Role",
+        inviteLabelField: "Label",
+        inviteCustomCode: "Custom Code (leave blank to auto-generate)",
+        inviteMaxUses: "Max Uses",
+        generateInviteBtn: "+ Generate Invite Code",
+        colCode: "Code",
+        colRole: "Role",
+        colLabel: "Label",
+        colUsage: "Usage",
+        colAction: "Action",
+        colUser: "User",
+        colVerified: "Verified",
+        adminUsersTitle: "2. Account Verification",
+        adminSettingsTitle: "3. Site UI & Portal Settings",
+        settingSiteName: "Site Name",
+        settingTagline: "Tagline / Subtitle",
+        settingDefaultTheme: "Default Theme",
+        settingDefaultLang: "Default Language",
+        settingAnnouncement: "Announcement Banner (leave blank to hide)",
+        settingMaintenance: "Maintenance Mode Notice",
+        saveSettingsBtn: "Save Settings",
+        refreshBtn: "Refresh",
+        loadingText: "Loading...",
+        copyBtn: "Copy",
+        copiedText: "Copied!",
+        verifyBtn: "Verify",
+        unverifyBtn: "Unverify",
+        inviteCreatedOk: "Invite code created.",
+        userVerifyOk: "Account verification status updated.",
+        settingsSavedOk: "Site settings saved.",
+        adminForbidden: "Super Admin access is restricted to admin accounts."
       }
     };
 
@@ -1066,11 +1365,77 @@
       activeTab: "feed",
       selectedTopic: "All",
       authMode: "login",
-      openComments: {}
+      openComments: {},
+      adminUsers: [],
+      adminInvites: [],
+      siteSettings: {}
     };
+
+    function isAdminUser(u = state.user) {
+      return !!(u && String(u.role || "").toLowerCase() === "admin");
+    }
 
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.mm[key] || I18N.en[key] || key;
+    }
+
+    function applySiteSettingsToUI(settings = {}) {
+      state.siteSettings = { ...state.siteSettings, ...(settings || {}) };
+
+      const brandTitleEl = document.getElementById("siteBrandTitle");
+      const brandSubEl = document.getElementById("siteBrandSub");
+      const annBanner = document.getElementById("announcementBanner");
+      const annText = document.getElementById("announcementText");
+
+      if (state.siteSettings.site_name) {
+        brandTitleEl.textContent = String(state.siteSettings.site_name);
+        document.title = `${String(state.siteSettings.site_name)} — Founders' Guild`;
+      }
+      if (state.siteSettings.tagline) {
+        brandSubEl.textContent = String(state.siteSettings.tagline);
+      }
+
+      const announcement = String(state.siteSettings.announcement || "").trim();
+      const maintMode = !!state.siteSettings.maintenance_mode;
+      if (maintMode || announcement) {
+        annBanner.classList.remove("hidden");
+        annText.textContent = maintMode
+          ? announcement || (state.lang === "mm" ? "စနစ်ပြင်ဆင်မှု ခေတ္တလုပ်ဆောင်နေပါသည်။" : "Scheduled maintenance in progress.")
+          : announcement;
+      } else {
+        annBanner.classList.add("hidden");
+      }
+
+      // Populate admin settings form if present
+      if (document.getElementById("setSiteName")) {
+        document.getElementById("setSiteName").value = state.siteSettings.site_name || "";
+        document.getElementById("setTagline").value = state.siteSettings.tagline || "";
+        document.getElementById("setDefaultTheme").value = state.siteSettings.default_theme === "dark" ? "dark" : "light";
+        document.getElementById("setDefaultLang").value = state.siteSettings.default_lang === "en" ? "en" : "mm";
+        document.getElementById("setAnnouncement").value = state.siteSettings.announcement || "";
+        document.getElementById("setMaintenanceMode").checked = !!state.siteSettings.maintenance_mode;
+      }
+    }
+
+    async function loadPublicSettings() {
+      try {
+        const res = await fetch("/api/settings", { credentials: "include" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const settings = data.settings || data || {};
+        applySiteSettingsToUI(settings);
+
+        if (!localStorage.getItem("bc_theme") && settings.default_theme) {
+          document.documentElement.classList.toggle("dark", settings.default_theme === "dark");
+          syncThemeButtonText();
+        }
+        if (!localStorage.getItem("bc_lang") && settings.default_lang) {
+          state.lang = settings.default_lang === "en" ? "en" : "mm";
+          applyTranslations();
+        }
+      } catch {
+        // Ignore if /api/settings is not yet available
+      }
     }
 
     function applyTranslations() {
@@ -1092,11 +1457,16 @@
       document.getElementById("authModalTitle").textContent = isReg ? t("joinWithInvite") : t("signIn");
       document.getElementById("authSubmitBtn").textContent = isReg ? t("joinWithInvite") : t("signIn");
 
+      applySiteSettingsToUI(state.siteSettings);
       syncThemeButtonText();
       syncSessionUI();
       if (state.activeTab === "feed") loadPosts();
       if (state.activeTab === "suppliers") loadSuppliers();
       if (state.activeTab === "resources") loadResources();
+      if (state.activeTab === "admin" && isAdminUser()) {
+        renderAdminUsers();
+        renderAdminInvites();
+      }
       if (state.activeTab === "calculators") {
         calcBreakEven();
         calcPayback();
@@ -1134,17 +1504,26 @@
     }
 
     function switchTab(tab) {
+      if (tab === "admin" && !isAdminUser()) {
+        tab = "feed";
+      }
+
       state.activeTab = tab;
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.tab === tab);
       });
-      ["feed", "suppliers", "resources", "calculators"].forEach((id) => {
+      ["feed", "suppliers", "resources", "calculators", "admin"].forEach((id) => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
       });
 
       if (tab === "feed") loadPosts();
       if (tab === "suppliers") loadSuppliers();
       if (tab === "resources") loadResources();
+      if (tab === "admin" && isAdminUser()) {
+        loadAdminUsers();
+        loadAdminInvites();
+        applySiteSettingsToUI(state.siteSettings);
+      }
       if (tab === "calculators") {
         calcBreakEven();
         calcPayback();
@@ -1162,6 +1541,15 @@
       const profileName = document.getElementById("profileName");
       const profileRole = document.getElementById("profileRole");
       const metaRole = document.getElementById("metaRole");
+      const metaVerified = document.getElementById("metaVerified");
+      const adminTabBtn = document.getElementById("superAdminTabBtn");
+
+      const admin = isAdminUser();
+      adminTabBtn.classList.toggle("hidden", !admin);
+
+      if (!admin && state.activeTab === "admin") {
+        switchTab("feed");
+      }
 
       if (state.user) {
         badge.className = "pill";
@@ -1176,6 +1564,7 @@
         profileName.textContent = state.user.name || t("guildMember");
         profileRole.textContent = state.user.venture || t("defaultFocus");
         metaRole.textContent = (state.user.role || "Member").toUpperCase();
+        metaVerified.textContent = state.user.is_verified ? t("verifiedYes") : t("verifiedNo");
       } else {
         badge.className = "pill pill-muted";
         badge.textContent = t("guestSession");
@@ -1192,6 +1581,7 @@
         profileName.textContent = t("guildMember");
         profileRole.textContent = t("defaultFocus");
         metaRole.textContent = "Guest";
+        metaVerified.textContent = "—";
       }
     }
 
@@ -1284,6 +1674,8 @@
     async function handleLogout() {
       await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
       state.user = null;
+      state.adminUsers = [];
+      state.adminInvites = [];
       syncSessionUI();
       loadPosts();
     }
@@ -1312,23 +1704,24 @@
 
         container.innerHTML = posts
           .map((p) => {
-            const isOpen = !!state.openComments[p.id];
+            const safePostId = JSON.stringify(String(p.id));
+            const isOpen = !!state.openComments[String(p.id)];
             return `
               <article class="post-card">
                 <div class="post-top">
-                  <span class="pill">${escapeHtml(p.topic || "Build Log")}</span>
+                  <span class="pill">${escapeHtml(p.topic || p.category || "Build Log")}</span>
                   <span class="post-author">${escapeHtml(p.author_name || "Member")} • ${escapeHtml(p.created_at || "")}</span>
                 </div>
                 <h3 class="post-title">${escapeHtml(p.title)}</h3>
-                <p class="post-body">${escapeHtml(p.body)}</p>
+                <p class="post-body">${escapeHtml(p.body || p.content || "")}</p>
                 <div class="post-actions">
-                  <button type="button" class="btn btn-sm" onclick="votePost(${p.id})">${t("helpful")} (${p.votes ?? 0})</button>
-                  <button type="button" class="btn btn-sm" onclick="toggleComments(${p.id})">${t("comments")} (${p.comment_count ?? 0})</button>
+                  <button type="button" class="btn btn-sm" onclick='votePost(${safePostId})'>${t("helpful")} (${p.votes ?? p.vote_count ?? 0})</button>
+                  <button type="button" class="btn btn-sm" onclick='toggleComments(${safePostId})'>${t("comments")} (${p.comment_count ?? 0})</button>
                 </div>
-                <div class="comments-box ${isOpen ? "" : "hidden"}" id="comments-${p.id}">
-                  <div id="comment-list-${p.id}"></div>
-                  <form style="display:flex; gap:8px; margin-top:8px;" onsubmit="submitComment(event, ${p.id})">
-                    <input type="text" id="comment-input-${p.id}" placeholder="${escapeHtml(t("addComment"))}" required style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);" />
+                <div class="comments-box ${isOpen ? "" : "hidden"}" id="comments-${escapeHtml(String(p.id))}">
+                  <div id="comment-list-${escapeHtml(String(p.id))}"></div>
+                  <form style="display:flex; gap:8px; margin-top:8px;" onsubmit='submitComment(event, ${safePostId})'>
+                    <input type="text" id="comment-input-${escapeHtml(String(p.id))}" placeholder="${escapeHtml(t("addComment"))}" required style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text);" />
                     <button type="submit" class="btn btn-sm btn-primary">${t("sendReply")}</button>
                   </form>
                 </div>
@@ -1379,7 +1772,7 @@
         openModal("authModal", "login");
         return;
       }
-      await fetch(`/api/posts/${postId}/vote`, {
+      await fetch(`/api/posts/${encodeURIComponent(String(postId))}/vote`, {
         method: "POST",
         credentials: "include"
       });
@@ -1387,19 +1780,21 @@
     }
 
     function toggleComments(postId) {
-      state.openComments[postId] = !state.openComments[postId];
-      const box = document.getElementById("comments-" + postId);
+      const key = String(postId);
+      state.openComments[key] = !state.openComments[key];
+      const box = document.getElementById("comments-" + key);
       if (box) {
-        box.classList.toggle("hidden", !state.openComments[postId]);
-        if (state.openComments[postId]) loadComments(postId);
+        box.classList.toggle("hidden", !state.openComments[key]);
+        if (state.openComments[key]) loadComments(key);
       }
     }
 
     async function loadComments(postId) {
-      const listEl = document.getElementById("comment-list-" + postId);
+      const key = String(postId);
+      const listEl = document.getElementById("comment-list-" + key);
       if (!listEl) return;
       try {
-        const res = await fetch(`/api/posts/${postId}/comments`, { credentials: "include" });
+        const res = await fetch(`/api/posts/${encodeURIComponent(key)}/comments`, { credentials: "include" });
         const data = await res.json();
         const comments = Array.isArray(data) ? data : data.comments || [];
         listEl.innerHTML = comments
@@ -1407,7 +1802,7 @@
             (c) => `
             <div class="comment-item">
               <div class="comment-meta">${escapeHtml(c.author_name || "Member")} • ${escapeHtml(c.created_at || "")}</div>
-              <div>${escapeHtml(c.body)}</div>
+              <div>${escapeHtml(c.body || c.content || "")}</div>
             </div>
           `
           )
@@ -1423,11 +1818,12 @@
         openModal("authModal", "login");
         return;
       }
-      const input = document.getElementById("comment-input-" + postId);
+      const key = String(postId);
+      const input = document.getElementById("comment-input-" + key);
       const body = input.value.trim();
       if (!body) return;
 
-      const res = await fetch(`/api/posts/${postId}/comments`, {
+      const res = await fetch(`/api/posts/${encodeURIComponent(key)}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -1435,7 +1831,7 @@
       });
       if (res.ok) {
         input.value = "";
-        state.openComments[postId] = true;
+        state.openComments[key] = true;
         loadPosts();
       }
     }
@@ -1450,9 +1846,9 @@
           .map(
             (s) => `
             <div class="card">
-              <span class="pill">${escapeHtml(s.category || "Supplier")}</span>
+              <span class="pill">${escapeHtml(s.category || s.trade || "Supplier")}</span>
               <h3 style="margin:8px 0 4px;">${escapeHtml(s.name)}</h3>
-              <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">${escapeHtml(s.location || "")}</div>
+              <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">${escapeHtml(s.location || s.township || "")}</div>
               <p style="margin:0; font-size:13.5px;">${escapeHtml(s.notes || "")}</p>
             </div>
           `
@@ -1473,7 +1869,7 @@
           .map(
             (r) => `
             <div class="card">
-              <span class="pill">${escapeHtml(r.tag || "Playbook")}</span>
+              <span class="pill">${escapeHtml(r.tag || r.category || "Playbook")}</span>
               <h3 style="margin:8px 0 6px;">${escapeHtml(r.title)}</h3>
               <p style="margin:0; font-size:13.5px; color:var(--muted);">${escapeHtml(r.summary || r.description || "")}</p>
             </div>
@@ -1482,6 +1878,256 @@
           .join("");
       } catch (err) {
         el.innerHTML = `<div class="msg-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    // ==========================================
+    // SUPER ADMIN PANEL FUNCTIONS
+    // ==========================================
+
+    async function loadAdminUsers() {
+      if (!isAdminUser()) return;
+      const msgEl = document.getElementById("adminUsersMsg");
+      const tbody = document.getElementById("adminUsersTableBody");
+      msgEl.innerHTML = "";
+      try {
+        const res = await fetch("/api/admin/users", { credentials: "include" });
+        const data = await res.json();
+        if (!res.ok) {
+          msgEl.innerHTML = `<div class="msg-error">${escapeHtml(data.error || "Failed to load users")}</div>`;
+          return;
+        }
+        state.adminUsers = Array.isArray(data.users) ? data.users : [];
+        renderAdminUsers();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="4" class="msg-error">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderAdminUsers() {
+      const tbody = document.getElementById("adminUsersTableBody");
+      if (!tbody) return;
+
+      const q = (document.getElementById("adminUserSearch")?.value || "").trim().toLowerCase();
+      const filtered = (state.adminUsers || []).filter((u) => {
+        if (!q) return true;
+        const idStr = String(u.id ?? "").toLowerCase();
+        const nameStr = String(u.name ?? "").toLowerCase();
+        const emailStr = String(u.email ?? "").toLowerCase();
+        return idStr.includes(q) || nameStr.includes(q) || emailStr.includes(q);
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">${escapeHtml(t("noPosts"))}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((u) => {
+          const userIdStr = String(u.id ?? "");
+          const verified = !!u.is_verified;
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:700;">${escapeHtml(u.name || "—")}</div>
+                <div style="font-size:12px; color:var(--muted);">${escapeHtml(u.email || "")}</div>
+                <div style="font-size:11px; color:var(--muted);">ID: ${escapeHtml(userIdStr)}</div>
+              </td>
+              <td><span class="pill">${escapeHtml(String(u.role || "member").toUpperCase())}</span></td>
+              <td>
+                <span class="pill ${verified ? "" : "pill-warn"}">
+                  ${escapeHtml(verified ? t("verifiedYes") : t("verifiedNo"))}
+                </span>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-sm ${verified ? "" : "btn-primary"}"
+                  onclick='toggleVerifyUser(${JSON.stringify(userIdStr)}, ${!verified})'
+                >
+                  ${escapeHtml(verified ? t("unverifyBtn") : t("verifyBtn"))}
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    async function toggleVerifyUser(userId, nextVerified) {
+      if (!isAdminUser()) return;
+      const cleanId = String(userId ?? "").trim();
+      if (!cleanId) return;
+
+      const msgEl = document.getElementById("adminUsersMsg");
+      msgEl.innerHTML = "";
+
+      try {
+        const res = await fetch(`/api/admin/users/${encodeURIComponent(cleanId)}/verify`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ is_verified: Boolean(nextVerified) })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msgEl.innerHTML = `<div class="msg-error">${escapeHtml(data.error || "Failed to update verification")}</div>`;
+          return;
+        }
+
+        const updatedVerified = data.user ? Boolean(data.user.is_verified) : Boolean(nextVerified);
+        state.adminUsers = state.adminUsers.map((u) =>
+          String(u.id) === cleanId ? { ...u, is_verified: updatedVerified } : u
+        );
+
+        if (state.user && String(state.user.id) === cleanId) {
+          state.user.is_verified = updatedVerified;
+          syncSessionUI();
+        }
+
+        renderAdminUsers();
+        msgEl.innerHTML = `<div class="msg-ok">${escapeHtml(t("userVerifyOk"))} (${escapeHtml(cleanId)})</div>`;
+      } catch (err) {
+        msgEl.innerHTML = `<div class="msg-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function loadAdminInvites() {
+      if (!isAdminUser()) return;
+      const msgEl = document.getElementById("adminInvitesMsg");
+      const tbody = document.getElementById("adminInvitesTableBody");
+      msgEl.innerHTML = "";
+      try {
+        const res = await fetch("/api/admin/invites", { credentials: "include" });
+        const data = await res.json();
+        if (!res.ok) {
+          msgEl.innerHTML = `<div class="msg-error">${escapeHtml(data.error || "Failed to load invite codes")}</div>`;
+          return;
+        }
+        state.adminInvites = Array.isArray(data.invites) ? data.invites : [];
+        renderAdminInvites();
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="msg-error">${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    function renderAdminInvites() {
+      const tbody = document.getElementById("adminInvitesTableBody");
+      if (!tbody) return;
+
+      if (!state.adminInvites.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${escapeHtml(t("noPosts"))}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.adminInvites
+        .map((inv) => {
+          const codeStr = String(inv.code || "");
+          const used = Number(inv.used_count || 0);
+          const maxUses = inv.max_uses ? Number(inv.max_uses) : "∞";
+          return `
+            <tr>
+              <td><strong style="font-family:monospace; font-size:13px;">${escapeHtml(codeStr)}</strong></td>
+              <td><span class="pill">${escapeHtml(String(inv.role || "associate").toUpperCase())}</span></td>
+              <td>${escapeHtml(inv.label || "—")}</td>
+              <td>${escapeHtml(`${used} / ${maxUses}`)}</td>
+              <td>
+                <button type="button" class="btn btn-sm" onclick='copyInviteCode(${JSON.stringify(codeStr)}, this)'>
+                  ${escapeHtml(t("copyBtn"))}
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    async function copyInviteCode(code, btnEl) {
+      try {
+        await navigator.clipboard.writeText(String(code));
+        if (btnEl) {
+          const prev = btnEl.textContent;
+          btnEl.textContent = t("copiedText");
+          setTimeout(() => {
+            btnEl.textContent = prev || t("copyBtn");
+          }, 1200);
+        }
+      } catch {
+        // Ignore clipboard errors
+      }
+    }
+
+    async function handleCreateInvite(e) {
+      e.preventDefault();
+      if (!isAdminUser()) return;
+      const msgEl = document.getElementById("adminInvitesMsg");
+      msgEl.innerHTML = "";
+
+      const role = document.getElementById("invRole").value;
+      const label = document.getElementById("invLabel").value.trim();
+      const code = document.getElementById("invCustomCode").value.trim().toUpperCase();
+      const maxUses = parseInt(document.getElementById("invMaxUses").value, 10) || 1;
+
+      try {
+        const res = await fetch("/api/admin/invites", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            role,
+            label,
+            code: code || undefined,
+            max_uses: maxUses
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msgEl.innerHTML = `<div class="msg-error">${escapeHtml(data.error || "Failed to generate invite")}</div>`;
+          return;
+        }
+
+        document.getElementById("invLabel").value = "";
+        document.getElementById("invCustomCode").value = "";
+        document.getElementById("invMaxUses").value = "1";
+        msgEl.innerHTML = `<div class="msg-ok">${escapeHtml(t("inviteCreatedOk"))} <strong>${escapeHtml(data.invite?.code || "")}</strong></div>`;
+        await loadAdminInvites();
+      } catch (err) {
+        msgEl.innerHTML = `<div class="msg-error">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function handleSaveSiteSettings(e) {
+      e.preventDefault();
+      if (!isAdminUser()) return;
+      const msgEl = document.getElementById("adminSettingsMsg");
+      msgEl.innerHTML = "";
+
+      const payload = {
+        site_name: document.getElementById("setSiteName").value.trim(),
+        tagline: document.getElementById("setTagline").value.trim(),
+        default_theme: document.getElementById("setDefaultTheme").value,
+        default_lang: document.getElementById("setDefaultLang").value,
+        announcement: document.getElementById("setAnnouncement").value.trim(),
+        maintenance_mode: document.getElementById("setMaintenanceMode").checked
+      };
+
+      try {
+        const res = await fetch("/api/admin/settings", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msgEl.innerHTML = `<div class="msg-error">${escapeHtml(data.error || "Failed to save settings")}</div>`;
+          return;
+        }
+
+        applySiteSettingsToUI(data.settings || payload);
+        msgEl.innerHTML = `<div class="msg-ok">${escapeHtml(t("settingsSavedOk"))}</div>`;
+      } catch (err) {
+        msgEl.innerHTML = `<div class="msg-error">${escapeHtml(err.message)}</div>`;
       }
     }
 
@@ -1572,6 +2218,7 @@
 
     (async function boot() {
       applyTranslations();
+      await loadPublicSettings();
       await fetchSession();
       loadPosts();
     })();
