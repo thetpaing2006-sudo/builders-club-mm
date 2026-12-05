@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Local environment & Wrangler secrets (NEVER commit)
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# Wrangler & build artifacts
+.wrangler/
+dist/
+build/
+.mf/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
