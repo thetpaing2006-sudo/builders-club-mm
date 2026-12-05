@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,10 +53,10 @@
 
     body {
       margin: 0;
-      font-family: "Inter", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Noto Sans Myanmar", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -141,7 +141,7 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -240,8 +240,7 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       background: var(--accent-soft);
       color: var(--accent);
     }
@@ -614,14 +613,14 @@
         <div class="brand-mark">B</div>
         <div>
           <div class="brand-title" data-i18n="brandTitle">BUILDERS CLUB MM</div>
-          <div class="brand-sub" data-i18n="brandSub">Invite-Only Founders' Guild</div>
+          <div class="brand-sub" data-i18n="brandSub">ဖိတ်ကြားချက်ဖြင့်သာ ဝင်ရောက်နိုင်သော တည်ဆောက်သူများအသင်း</div>
         </div>
       </div>
 
       <div class="topbar-actions">
         <div class="seg-group" role="group" aria-label="Language switcher">
-          <button type="button" class="seg-btn active" id="langEnBtn" onclick="setLanguage('en')">ENG</button>
-          <button type="button" class="seg-btn" id="langMmBtn" onclick="setLanguage('mm')">MM</button>
+          <button type="button" class="seg-btn active" id="langMmBtn" onclick="setLanguage('mm')">MM</button>
+          <button type="button" class="seg-btn" id="langEnBtn" onclick="setLanguage('en')">ENG</button>
         </div>
 
         <button type="button" class="btn btn-sm" id="themeBtn" onclick="toggleTheme()">
@@ -629,7 +628,7 @@
         </button>
 
         <button type="button" class="btn btn-sm btn-ghost" id="applyNavBtn" onclick="openModal('applyModal')" data-i18n="applyBtn">
-          Apply
+          လျှောက်ထားရန်
         </button>
       </div>
     </div>
@@ -639,12 +638,12 @@
     <!-- Session Strip -->
     <section class="session-strip">
       <div class="session-left">
-        <span class="pill pill-muted" id="sessionBadge" data-i18n="guestSession">GUEST SESSION</span>
-        <span id="sessionDesc" data-i18n="guestPrompt">Sign in with your account or invite code to post, vote &amp; comment.</span>
+        <span class="pill pill-muted" id="sessionBadge" data-i18n="guestSession">ဧည့်သည်အကောင့်</span>
+        <span id="sessionDesc" data-i18n="guestPrompt">ပို့စ်တင်ရန်၊ မဲပေးရန်နှင့် မှတ်ချက်ရေးရန် အကောင့်ဝင်ပါ သို့မဟုတ် Invite Code ဖြင့် ဝင်ပါ။</span>
       </div>
       <div class="topbar-actions" id="sessionActions">
-        <button type="button" class="btn btn-sm" onclick="openModal('authModal', 'login')" data-i18n="signIn">Sign In</button>
-        <button type="button" class="btn btn-sm btn-primary" onclick="openModal('authModal', 'register')" data-i18n="joinWithInvite">Join with Invite</button>
+        <button type="button" class="btn btn-sm" onclick="openModal('authModal', 'login')" data-i18n="signIn">အကောင့်ဝင်ရန်</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="openModal('authModal', 'register')" data-i18n="joinWithInvite">Invite ဖြင့် ဝင်ရန်</button>
       </div>
     </section>
 
@@ -654,31 +653,31 @@
       <aside>
         <div class="card">
           <div class="profile-head">
-            <span class="pill pill-muted" id="viewBadge" data-i18n="guestView">GUEST VIEW</span>
-            <span style="font-size:12px; color:var(--muted);" id="modeHint" data-i18n="readOnly">• Read-Only</span>
+            <span class="pill pill-muted" id="viewBadge" data-i18n="guestView">ဧည့်သည်အမြင်</span>
+            <span style="font-size:12px; color:var(--muted);" id="modeHint" data-i18n="readOnly">• ကြည့်ရှုရန်သာ</span>
           </div>
-          <h2 class="profile-name" id="profileName" data-i18n="guildMember">Founders' Guild Member</h2>
-          <div class="profile-role" id="profileRole" data-i18n="defaultFocus">Artisanal F&amp;B &amp; Build Log • Yangon</div>
+          <h2 class="profile-name" id="profileName" data-i18n="guildMember">Builders Club အသင်းဝင်</h2>
+          <div class="profile-role" id="profileRole" data-i18n="defaultFocus">F&amp;B၊ ထုတ်ကုန်နှင့် Build Log • ရန်ကုန်</div>
 
           <div class="meta-row">
-            <span class="meta-label" data-i18n="accessRole">Access Role</span>
+            <span class="meta-label" data-i18n="accessRole">ဝင်ရောက်ခွင့်</span>
             <span class="meta-val" id="metaRole">Guest</span>
           </div>
           <div class="meta-row">
-            <span class="meta-label" data-i18n="buildStreak">Build Log Streak</span>
-            <span class="meta-val" id="metaStreak" data-i18n="activeGuild">Active Guild</span>
+            <span class="meta-label" data-i18n="buildStreak">Build Log အခြေအနေ</span>
+            <span class="meta-val" id="metaStreak" data-i18n="activeGuild">ပုံမှန်လှုပ်ရှားမှုရှိ</span>
           </div>
           <div class="meta-row">
-            <span class="meta-label" data-i18n="nextHotSeat">Next Hot-Seat</span>
-            <span class="meta-val" id="metaHotSeat" data-i18n="sundayTime">Sunday, 8:00 PM</span>
+            <span class="meta-label" data-i18n="nextHotSeat">နောက် Hot-Seat</span>
+            <span class="meta-val" id="metaHotSeat" data-i18n="sundayTime">တနင်္ဂနွေ၊ ည ၈:၀၀</span>
           </div>
 
           <div class="charter-box">
-            <div class="charter-title" data-i18n="charterTitle">Guild Charter (brief rules)</div>
+            <div class="charter-title" data-i18n="charterTitle">အသင်းစည်းကမ်းချက်များ</div>
             <ul>
-              <li data-i18n="rule1">No Spam / MLM / Affiliate advertising.</li>
-              <li data-i18n="rule2">Do not send cold-DMs without permission.</li>
-              <li data-i18n="rule3">Supplier information must not be shared externally.</li>
+              <li data-i18n="rule1">Spam၊ MLM နှင့် Affiliate ကြော်ငြာများ မတင်ရ။</li>
+              <li data-i18n="rule2">ခွင့်ပြုချက်မရှိဘဲ Cold-DM မပို့ရ။</li>
+              <li data-i18n="rule3">Supplier အချက်အလက်များကို ပြင်ပသို့ မမျှဝေရ။</li>
             </ul>
           </div>
         </div>
@@ -688,29 +687,29 @@
       <section>
         <div class="nav-tabs">
           <button type="button" class="tab-btn active" data-tab="feed" onclick="switchTab('feed')" data-i18n="tabFeed">
-            Community Feed
+            အသင်းဝင် Feed
           </button>
           <button type="button" class="tab-btn" data-tab="suppliers" onclick="switchTab('suppliers')" data-i18n="tabSuppliers">
-            Verified Suppliers
+            စစ်ဆေးပြီး Supplier များ
           </button>
           <button type="button" class="tab-btn" data-tab="resources" onclick="switchTab('resources')" data-i18n="tabResources">
             Resource Vault
           </button>
           <button type="button" class="tab-btn" data-tab="calculators" onclick="switchTab('calculators')" data-i18n="tabCalcs">
-            Calculators
+            တွက်ချက်မှုများ
           </button>
         </div>
 
         <!-- Guest Notice -->
         <div class="notice-banner" id="guestNotice">
           <div>
-            <div class="notice-title" data-i18n="memberSignInRequired">Member Sign-In Required</div>
+            <div class="notice-title" data-i18n="memberSignInRequired">အသင်းဝင် အကောင့်ဝင်ရန် လိုအပ်ပါသည်</div>
             <div class="notice-sub" data-i18n="memberSignInDesc">
-              Sign in to view Community Feed and member notes, and to post, vote, and comment.
+              Community Feed ကို ကြည့်ရန်၊ ပို့စ်တင်ရန်၊ မဲပေးရန်နှင့် မှတ်ချက်ပေးရန် အကောင့်ဝင်ပါ။
             </div>
           </div>
           <button type="button" class="btn btn-sm" onclick="openModal('authModal', 'login')" data-i18n="signInJoin">
-            Sign In / Join
+            ဝင်ရန် / စာရင်းသွင်းရန်
           </button>
         </div>
 
@@ -718,16 +717,16 @@
         <div id="tab-feed">
           <div class="filter-bar">
             <div class="filter-pills" id="topicChips">
-              <button type="button" class="chip active" data-topic="All" onclick="selectTopic('All', this)" data-i18n="allTopics">All Topics</button>
-              <button type="button" class="chip" data-topic="Ask for Help" onclick="selectTopic('Ask for Help', this)">Ask for Help</button>
-              <button type="button" class="chip" data-topic="Build Log" onclick="selectTopic('Build Log', this)">Build Log</button>
-              <button type="button" class="chip" data-topic="Resource/Tip" onclick="selectTopic('Resource/Tip', this)">Resource/Tip</button>
-              <button type="button" class="chip" data-topic="Collaboration/Offer" onclick="selectTopic('Collaboration/Offer', this)">Collaboration/Offer</button>
+              <button type="button" class="chip active" data-topic="All" onclick="selectTopic('All', this)" data-i18n="allTopics">ခေါင်းစဉ်အားလုံး</button>
+              <button type="button" class="chip" data-topic="Ask for Help" onclick="selectTopic('Ask for Help', this)" data-i18n="topicHelp">အကူအညီတောင်းရန်</button>
+              <button type="button" class="chip" data-topic="Build Log" onclick="selectTopic('Build Log', this)" data-i18n="topicBuild">Build Log</button>
+              <button type="button" class="chip" data-topic="Resource/Tip" onclick="selectTopic('Resource/Tip', this)" data-i18n="topicTip">Resource / Tip</button>
+              <button type="button" class="chip" data-topic="Collaboration/Offer" onclick="selectTopic('Collaboration/Offer', this)" data-i18n="topicCollab">ပူးပေါင်းဆောင်ရွက်ရန်</button>
             </div>
 
             <div class="topbar-actions">
-              <button type="button" class="btn btn-sm" onclick="loadPosts()" data-i18n="refreshFeed">Refresh Feed</button>
-              <button type="button" class="btn btn-sm btn-primary" id="newPostBtn" onclick="openModal('postModal')" data-i18n="newPost">+ New Post</button>
+              <button type="button" class="btn btn-sm" onclick="loadPosts()" data-i18n="refreshFeed">Feed ပြန်တင်ရန်</button>
+              <button type="button" class="btn btn-sm btn-primary" id="newPostBtn" onclick="openModal('postModal')" data-i18n="newPost">+ ပို့စ်အသစ်တင်ရန်</button>
             </div>
           </div>
 
@@ -749,54 +748,54 @@
           <div class="two-col">
             <!-- Calculator 1: Unit & Break-Even -->
             <div class="card">
-              <h3 style="margin-top:0" data-i18n="calc1Title">1. Unit &amp; Break-Even</h3>
+              <h3 style="margin-top:0" data-i18n="calc1Title">၁။ Unit &amp; Break-Even တွက်ချက်ရန်</h3>
               <div class="field">
-                <label data-i18n="fixedCost">Fixed Monthly Cost (MMK)</label>
+                <label data-i18n="fixedCost">လစဉ် ပုံသေကုန်ကျစရိတ် (ကျပ်)</label>
                 <input type="number" id="beFixed" value="1500000" min="0" />
               </div>
               <div class="field">
-                <label data-i18n="sellingPrice">Selling Price per Unit (MMK)</label>
+                <label data-i18n="sellingPrice">တစ်ယူနစ် ရောင်းဈေး (ကျပ်)</label>
                 <input type="number" id="bePrice" value="12000" min="1" />
               </div>
               <div class="field">
-                <label data-i18n="varCost">Variable Cost per Unit (MMK)</label>
+                <label data-i18n="varCost">တစ်ယူနစ် ပြောင်းလဲကုန်ကျစရိတ် (ကျပ်)</label>
                 <input type="number" id="beVar" value="6500" min="0" />
               </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="calcBreakEven()" data-i18n="calculate">Calculate</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="calcBreakEven()" data-i18n="calculate">တွက်ချက်မည်</button>
               <div class="calc-result" id="beResult"></div>
             </div>
 
             <!-- Calculator 2: Start-Up Capital & Payback -->
             <div class="card">
-              <h3 style="margin-top:0" data-i18n="calc2Title">2. Start-Up Capital &amp; Payback</h3>
+              <h3 style="margin-top:0" data-i18n="calc2Title">၂။ မတည်ရင်းနှီးငွေနှင့် ပြန်ရကာလ</h3>
               <div class="field">
-                <label data-i18n="initCapex">Initial Capital / Setup Cost (MMK)</label>
+                <label data-i18n="initCapex">စတင်ရင်းနှီးငွေ (ကျပ်)</label>
                 <input type="number" id="pbCapex" value="8000000" min="0" />
               </div>
               <div class="field">
-                <label data-i18n="netMonthly">Expected Net Profit / Month (MMK)</label>
+                <label data-i18n="netMonthly">လစဉ် မျှော်မှန်းအသားတင်အမြတ် (ကျပ်)</label>
                 <input type="number" id="pbProfit" value="1200000" min="1" />
               </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="calcPayback()" data-i18n="calculate">Calculate</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="calcPayback()" data-i18n="calculate">တွက်ချက်မည်</button>
               <div class="calc-result" id="pbResult"></div>
             </div>
 
             <!-- Calculator 3: Promo Discount & Bundle -->
             <div class="card">
-              <h3 style="margin-top:0" data-i18n="calc3Title">3. Promo Discount &amp; Bundle</h3>
+              <h3 style="margin-top:0" data-i18n="calc3Title">၃။ Promotion Discount &amp; Margin</h3>
               <div class="field">
-                <label data-i18n="origPrice">Original Price (MMK)</label>
+                <label data-i18n="origPrice">မူလရောင်းဈေး (ကျပ်)</label>
                 <input type="number" id="prOrig" value="25000" min="0" />
               </div>
               <div class="field">
-                <label data-i18n="discPct">Discount (%)</label>
+                <label data-i18n="discPct">လျှော့ဈေး (%)</label>
                 <input type="number" id="prDisc" value="15" min="0" max="100" />
               </div>
               <div class="field">
-                <label data-i18n="unitCost">Unit Cost (MMK)</label>
+                <label data-i18n="unitCost">ထုတ်လုပ်/ဝယ်ယူကုန်ကျစရိတ် (ကျပ်)</label>
                 <input type="number" id="prCost" value="14000" min="0" />
               </div>
-              <button type="button" class="btn btn-primary btn-sm" onclick="calcPromo()" data-i18n="calculate">Calculate</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="calcPromo()" data-i18n="calculate">တွက်ချက်မည်</button>
               <div class="calc-result" id="prResult"></div>
             </div>
           </div>
@@ -809,39 +808,39 @@
   <div class="modal-backdrop hidden" id="authModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="authModalTitle" data-i18n="signIn">Sign In</h3>
+        <h3 id="authModalTitle" data-i18n="signIn">အကောင့်ဝင်ရန်</h3>
         <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal('authModal')">✕</button>
       </div>
 
       <div class="seg-group" style="margin-bottom:14px;">
-        <button type="button" class="seg-btn active" id="authModeLogin" onclick="setAuthMode('login')" data-i18n="signIn">Sign In</button>
-        <button type="button" class="seg-btn" id="authModeRegister" onclick="setAuthMode('register')" data-i18n="joinWithInvite">Join with Invite</button>
+        <button type="button" class="seg-btn active" id="authModeLogin" onclick="setAuthMode('login')" data-i18n="signIn">အကောင့်ဝင်ရန်</button>
+        <button type="button" class="seg-btn" id="authModeRegister" onclick="setAuthMode('register')" data-i18n="joinWithInvite">Invite ဖြင့် ဝင်ရန်</button>
       </div>
 
       <div id="authMsg"></div>
 
       <form id="authForm" onsubmit="handleAuthSubmit(event)">
         <div class="field hidden" id="regNameField">
-          <label data-i18n="fullName">Full Name</label>
-          <input type="text" id="authName" placeholder="Ko Kyaw Min" />
+          <label data-i18n="fullName">အမည်အပြည့်အစုံ</label>
+          <input type="text" id="authName" data-i18n-placeholder="phName" placeholder="ဥပမာ - ကိုကျော်မင်း" />
         </div>
         <div class="field hidden" id="regRoleField">
-          <label data-i18n="ventureRole">Venture / Craft Focus</label>
-          <input type="text" id="authRole" placeholder="F&B Founder • Yangon" />
+          <label data-i18n="ventureRole">လုပ်ငန်း / ကျွမ်းကျင်မှုနယ်ပယ်</label>
+          <input type="text" id="authRole" data-i18n-placeholder="phVenture" placeholder="ဥပမာ - F&amp;B လုပ်ငန်း • ရန်ကုန်" />
         </div>
         <div class="field">
-          <label data-i18n="email">Email</label>
-          <input type="email" id="authEmail" required placeholder="founder@example.com" />
+          <label data-i18n="email">အီးမေးလ်</label>
+          <input type="email" id="authEmail" required placeholder="member@example.com" />
         </div>
         <div class="field">
-          <label data-i18n="password">Password</label>
+          <label data-i18n="password">စကားဝှက်</label>
           <input type="password" id="authPassword" required placeholder="••••••••" />
         </div>
         <div class="field hidden" id="regInviteField">
           <label data-i18n="inviteCode">Invite Code</label>
           <input type="text" id="authInvite" placeholder="BCM-FND-017" />
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%" id="authSubmitBtn" data-i18n="signIn">Sign In</button>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="authSubmitBtn" data-i18n="signIn">အကောင့်ဝင်ရန်</button>
       </form>
     </div>
   </div>
@@ -850,13 +849,13 @@
   <div class="modal-backdrop hidden" id="postModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 data-i18n="newPost">New Post</h3>
+        <h3 data-i18n="newPostTitle">ပို့စ်အသစ်တင်ရန်</h3>
         <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal('postModal')">✕</button>
       </div>
       <div id="postMsg"></div>
       <form onsubmit="handlePostSubmit(event)">
         <div class="field">
-          <label data-i18n="topic">Topic</label>
+          <label data-i18n="topic">ခေါင်းစဉ်အမျိုးအစား</label>
           <select id="postTopic">
             <option value="Ask for Help">Ask for Help</option>
             <option value="Build Log">Build Log</option>
@@ -865,14 +864,14 @@
           </select>
         </div>
         <div class="field">
-          <label data-i18n="title">Title</label>
+          <label data-i18n="title">ခေါင်းစဉ်</label>
           <input type="text" id="postTitle" required />
         </div>
         <div class="field">
-          <label data-i18n="details">Details</label>
+          <label data-i18n="details">အသေးစိတ်</label>
           <textarea id="postBody" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="publishPost">Publish Post</button>
+        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="publishPost">ပို့စ်တင်မည်</button>
       </form>
     </div>
   </div>
@@ -881,102 +880,34 @@
   <div class="modal-backdrop hidden" id="applyModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 data-i18n="applyTitle">Guild Membership Application</h3>
+        <h3 data-i18n="applyTitle">အသင်းဝင်လျှောက်လွှာ</h3>
         <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal('applyModal')">✕</button>
       </div>
       <div id="applyMsg"></div>
       <form onsubmit="handleApplySubmit(event)">
         <div class="field">
-          <label data-i18n="fullName">Full Name</label>
+          <label data-i18n="fullName">အမည်အပြည့်အစုံ</label>
           <input type="text" id="appName" required />
         </div>
         <div class="field">
-          <label data-i18n="email">Email</label>
+          <label data-i18n="email">အီးမေးလ်</label>
           <input type="email" id="appEmail" required />
         </div>
         <div class="field">
-          <label data-i18n="ventureRole">Venture / Craft Focus</label>
+          <label data-i18n="ventureRole">လုပ်ငန်း / ကျွမ်းကျင်မှုနယ်ပယ်</label>
           <input type="text" id="appVenture" required />
         </div>
         <div class="field">
-          <label data-i18n="whatBuilding">What are you building right now?</label>
+          <label data-i18n="whatBuilding">လက်ရှိ မည်သည့်အရာကို တည်ဆောက်နေပါသလဲ။</label>
           <textarea id="appNote" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="submitApplication">Submit Application</button>
+        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="submitApplication">လျှောက်လွှာတင်မည်</button>
       </form>
     </div>
   </div>
 
   <script>
     const I18N = {
-      en: {
-        brandTitle: "BUILDERS CLUB MM",
-        brandSub: "Invite-Only Founders' Guild",
-        applyBtn: "Apply",
-        guestSession: "GUEST SESSION",
-        guestPrompt: "Sign in with your account or invite code to post, vote & comment.",
-        memberSession: "MEMBER SESSION",
-        signedInAs: "Signed in as",
-        signIn: "Sign In",
-        joinWithInvite: "Join with Invite",
-        signOut: "Sign Out",
-        guestView: "GUEST VIEW",
-        memberView: "MEMBER VIEW",
-        readOnly: "• Read-Only",
-        activeMember: "• Active Member",
-        guildMember: "Founders' Guild Member",
-        defaultFocus: "Artisanal F&B & Build Log • Yangon",
-        accessRole: "Access Role",
-        buildStreak: "Build Log Streak",
-        activeGuild: "Active Guild",
-        nextHotSeat: "Next Hot-Seat",
-        sundayTime: "Sunday, 8:00 PM",
-        charterTitle: "Guild Charter (brief rules)",
-        rule1: "No Spam / MLM / Affiliate advertising.",
-        rule2: "Do not send cold-DMs without permission.",
-        rule3: "Supplier information must not be shared externally.",
-        tabFeed: "Community Feed",
-        tabSuppliers: "Verified Suppliers",
-        tabResources: "Resource Vault",
-        tabCalcs: "Calculators",
-        memberSignInRequired: "Member Sign-In Required",
-        memberSignInDesc: "Sign in to view Community Feed and member notes, and to post, vote, and comment.",
-        signInJoin: "Sign In / Join",
-        allTopics: "All Topics",
-        refreshFeed: "Refresh Feed",
-        newPost: "+ New Post",
-        helpful: "▲ Helpful",
-        comments: "💬 Comments",
-        addComment: "Write a reply...",
-        sendReply: "Reply",
-        noPosts: "No posts in this topic yet.",
-        fullName: "Full Name",
-        ventureRole: "Venture / Craft Focus",
-        email: "Email",
-        password: "Password",
-        inviteCode: "Invite Code",
-        topic: "Topic",
-        title: "Title",
-        details: "Details",
-        publishPost: "Publish Post",
-        applyTitle: "Guild Membership Application",
-        whatBuilding: "What are you building right now?",
-        submitApplication: "Submit Application",
-        calc1Title: "1. Unit & Break-Even",
-        fixedCost: "Fixed Monthly Cost (MMK)",
-        sellingPrice: "Selling Price per Unit (MMK)",
-        varCost: "Variable Cost per Unit (MMK)",
-        calc2Title: "2. Start-Up Capital & Payback",
-        initCapex: "Initial Capital / Setup Cost (MMK)",
-        netMonthly: "Expected Net Profit / Month (MMK)",
-        calc3Title: "3. Promo Discount & Bundle",
-        origPrice: "Original Price (MMK)",
-        discPct: "Discount (%)",
-        unitCost: "Unit Cost (MMK)",
-        calculate: "Calculate",
-        lightMode: "Light Mode",
-        darkMode: "Dark Mode"
-      },
       mm: {
         brandTitle: "BUILDERS CLUB MM",
         brandSub: "ဖိတ်ကြားချက်ဖြင့်သာ ဝင်ရောက်နိုင်သော တည်ဆောက်သူများအသင်း",
@@ -1011,15 +942,22 @@
         memberSignInDesc: "Community Feed ကို ကြည့်ရန်၊ ပို့စ်တင်ရန်၊ မဲပေးရန်နှင့် မှတ်ချက်ပေးရန် အကောင့်ဝင်ပါ။",
         signInJoin: "ဝင်ရန် / စာရင်းသွင်းရန်",
         allTopics: "ခေါင်းစဉ်အားလုံး",
+        topicHelp: "အကူအညီတောင်းရန်",
+        topicBuild: "Build Log",
+        topicTip: "Resource / Tip",
+        topicCollab: "ပူးပေါင်းဆောင်ရွက်ရန်",
         refreshFeed: "Feed ပြန်တင်ရန်",
         newPost: "+ ပို့စ်အသစ်တင်ရန်",
+        newPostTitle: "ပို့စ်အသစ်တင်ရန်",
         helpful: "▲ အသုံးဝင်သည်",
         comments: "💬 မှတ်ချက်များ",
         addComment: "မှတ်ချက်ရေးရန်...",
         sendReply: "ပို့ရန်",
         noPosts: "ဤခေါင်းစဉ်အောက်တွင် ပို့စ်မရှိသေးပါ။",
         fullName: "အမည်အပြည့်အစုံ",
+        phName: "ဥပမာ - ကိုကျော်မင်း",
         ventureRole: "လုပ်ငန်း / ကျွမ်းကျင်မှုနယ်ပယ်",
+        phVenture: "ဥပမာ - F&B လုပ်ငန်း • ရန်ကုန်",
         email: "အီးမေးလ်",
         password: "စကားဝှက်",
         inviteCode: "Invite Code",
@@ -1044,11 +982,86 @@
         calculate: "တွက်ချက်မည်",
         lightMode: "Light Mode",
         darkMode: "Dark Mode"
+      },
+      en: {
+        brandTitle: "BUILDERS CLUB MM",
+        brandSub: "Invite-Only Founders' Guild",
+        applyBtn: "Apply",
+        guestSession: "GUEST SESSION",
+        guestPrompt: "Sign in with your account or invite code to post, vote & comment.",
+        memberSession: "MEMBER SESSION",
+        signedInAs: "Signed in as",
+        signIn: "Sign In",
+        joinWithInvite: "Join with Invite",
+        signOut: "Sign Out",
+        guestView: "GUEST VIEW",
+        memberView: "MEMBER VIEW",
+        readOnly: "• Read-Only",
+        activeMember: "• Active Member",
+        guildMember: "Founders' Guild Member",
+        defaultFocus: "Artisanal F&B & Build Log • Yangon",
+        accessRole: "Access Role",
+        buildStreak: "Build Log Streak",
+        activeGuild: "Active Guild",
+        nextHotSeat: "Next Hot-Seat",
+        sundayTime: "Sunday, 8:00 PM",
+        charterTitle: "Guild Charter (brief rules)",
+        rule1: "No Spam / MLM / Affiliate advertising.",
+        rule2: "Do not send cold-DMs without permission.",
+        rule3: "Supplier information must not be shared externally.",
+        tabFeed: "Community Feed",
+        tabSuppliers: "Verified Suppliers",
+        tabResources: "Resource Vault",
+        tabCalcs: "Calculators",
+        memberSignInRequired: "Member Sign-In Required",
+        memberSignInDesc: "Sign in to view Community Feed and member notes, and to post, vote, and comment.",
+        signInJoin: "Sign In / Join",
+        allTopics: "All Topics",
+        topicHelp: "Ask for Help",
+        topicBuild: "Build Log",
+        topicTip: "Resource/Tip",
+        topicCollab: "Collaboration/Offer",
+        refreshFeed: "Refresh Feed",
+        newPost: "+ New Post",
+        newPostTitle: "New Post",
+        helpful: "▲ Helpful",
+        comments: "💬 Comments",
+        addComment: "Write a reply...",
+        sendReply: "Reply",
+        noPosts: "No posts in this topic yet.",
+        fullName: "Full Name",
+        phName: "e.g. Ko Kyaw Min",
+        ventureRole: "Venture / Craft Focus",
+        phVenture: "e.g. F&B Founder • Yangon",
+        email: "Email",
+        password: "Password",
+        inviteCode: "Invite Code",
+        topic: "Topic",
+        title: "Title",
+        details: "Details",
+        publishPost: "Publish Post",
+        applyTitle: "Guild Membership Application",
+        whatBuilding: "What are you building right now?",
+        submitApplication: "Submit Application",
+        calc1Title: "1. Unit & Break-Even",
+        fixedCost: "Fixed Monthly Cost (MMK)",
+        sellingPrice: "Selling Price per Unit (MMK)",
+        varCost: "Variable Cost per Unit (MMK)",
+        calc2Title: "2. Start-Up Capital & Payback",
+        initCapex: "Initial Capital / Setup Cost (MMK)",
+        netMonthly: "Expected Net Profit / Month (MMK)",
+        calc3Title: "3. Promo Discount & Bundle",
+        origPrice: "Original Price (MMK)",
+        discPct: "Discount (%)",
+        unitCost: "Unit Cost (MMK)",
+        calculate: "Calculate",
+        lightMode: "Light Mode",
+        darkMode: "Dark Mode"
       }
     };
 
     const state = {
-      lang: localStorage.getItem("bc_lang") || "en",
+      lang: localStorage.getItem("bc_lang") || "mm",
       user: null,
       activeTab: "feed",
       selectedTopic: "All",
@@ -1057,18 +1070,27 @@
     };
 
     function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.mm[key] || I18N.en[key] || key;
     }
 
     function applyTranslations() {
       document.documentElement.lang = state.lang === "mm" ? "my" : "en";
-      document.getElementById("langEnBtn").classList.toggle("active", state.lang === "en");
       document.getElementById("langMmBtn").classList.toggle("active", state.lang === "mm");
+      document.getElementById("langEnBtn").classList.toggle("active", state.lang === "en");
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         el.textContent = t(key);
       });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.placeholder = t(key);
+      });
+
+      const isReg = state.authMode === "register";
+      document.getElementById("authModalTitle").textContent = isReg ? t("joinWithInvite") : t("signIn");
+      document.getElementById("authSubmitBtn").textContent = isReg ? t("joinWithInvite") : t("signIn");
 
       syncThemeButtonText();
       syncSessionUI();
@@ -1083,8 +1105,8 @@
     }
 
     function setLanguage(lang) {
-      state.lang = lang;
-      localStorage.setItem("bc_lang", lang);
+      state.lang = lang === "en" ? "en" : "mm";
+      localStorage.setItem("bc_lang", state.lang);
       applyTranslations();
     }
 
